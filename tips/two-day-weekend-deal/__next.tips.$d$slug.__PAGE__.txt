@@ -1,0 +1,41 @@
+1:"$Sreact.fragment"
+2:"/mmt-go/_next/static/chunks/2w05jgpgmj65l.js"
+3:"/mmt-go/_next/static/chunks/1j4v4-q9z9lpj.js"
+4:"/mmt-go/_next/static/chunks/0q0d059lkaszx.js"
+5:"/mmt-go/_next/static/chunks/10yy2vohpr8xu.js"
+6:I[42618,["$2","$3","$4","$5"],"Providers"]
+7:I[3374,["$2","$3","$4","$5"],"Header"]
+8:I[39756,["$2","$3","$4","$5"],"default"]
+9:I[37457,["$2","$3","$4","$5"],"default"]
+a:I[22016,["$2","$3","$4","$5"],""]
+b:I[58234,["$2","$3","$4","$5"],"Footer"]
+14:I[5014,["$2","$3","$4","$5"],"default"]
+1a:"ViewportBoundary"
+1b:I[97367,["$2","$3","$4","$5"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[97367,["$2","$3","$4","$5"],"$1c"]
+1e:"$Sreact.suspense"
+1f:I[27201,["$2","$3","$4","$5"],"IconMark"]
+:HL["/mmt-go/_next/static/chunks/2beqvvpfyg2dm.css","style"]
+:HL["/mmt-go/stories/cape-coast.jpg","image"]
+d:X
+10:X
+10:C
+13:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"pb-20","children":[["$","div",null,{"className":"container-x pt-8 sm:pt-12","children":[["$","$La",null,{"href":"/tips/","className":"inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-navy","children":[["$","$L14",null,{"icon":{"name":"arrow-left","size":24,"node":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]]},"className":"size-4"}],"Travel tips"]}],["$","header",null,{"className":"mx-auto mt-8 max-w-3xl","children":[["$","p",null,{"className":"text-eyebrow font-bold text-orange uppercase","children":["Weekend deal"," · ",2," min read"]}],["$","h1",null,{"className":"mt-3 text-h1 font-semibold","children":"Two-day weekend deal"}],["$","p",null,{"className":"mt-4 text-lead text-metro","children":"Ride as often as you like on Saturday and Sunday for one price. Made for beach days, family visits and market runs."}]]}]]}],["$","div",null,{"className":"mx-auto mt-10 max-w-[1200px] px-3 sm:px-5","children":["$","img",null,{"src":"/mmt-go/stories/cape-coast.jpg","alt":"Fishing canoes pulled up on a palm-lined Ghanaian beach","className":"aspect-[16/9] w-full rounded-[28px] object-cover sm:aspect-[21/9]"}]}],["$","div",null,{"className":"container-x","children":[["$","div",null,{"className":"mx-auto mt-12 max-w-2xl space-y-8 text-lead text-navy/90","children":[["$","section","0",{"children":["$undefined",["$","p",null,{"children":"Weekends are for family, the beach and the big markets, not for counting fares. The two-day deal covers unlimited rides in one service area from the first bus on Saturday to the last bus on Sunday."}]]}],["$","section","1",{"children":[["$","h2",null,{"className":"mb-2 text-h3 font-bold text-navy","children":"How it works"}],["$","p",null,{"children":"Choose your area and buy the deal in the app. You get one QR code for both days. Show it at the door every time you board. There's no need to book each ride."}]]}],"$L15","$L16"]}],"$L17"]}]]}],null,"$L18"]}],"p":"$@19","v":null,"s":"$d"}}]]
+11:[["children",{"s":{"n":"slug","t":"d","k":"two-day-weekend-deal","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@12","v":"$10","s":"$d"},"c":"$Q13"}]]
+e:[["children",{"s":"tips","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@f","v":"$10","s":"$d"},"c":"$Q11"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mmt-go/_next/static/chunks/2beqvvpfyg2dm.css","precedence":"next"}],["$","script","script-0",{"src":"/mmt-go/_next/static/chunks/2w05jgpgmj65l.js","async":true}],["$","script","script-1",{"src":"/mmt-go/_next/static/chunks/1j4v4-q9z9lpj.js","async":true}],["$","script","script-2",{"src":"/mmt-go/_next/static/chunks/0q0d059lkaszx.js","async":true}],["$","script","script-3",{"src":"/mmt-go/_next/static/chunks/10yy2vohpr8xu.js","async":true}]],["$","html",null,{"lang":"en-GH","className":"i5sUPG_variable antialiased","children":["$","body",null,{"className":"flex min-h-dvh flex-col font-sans","children":["$","$L6",null,{"children":[["$","a",null,{"href":"#main","className":"sr-only z-[100] rounded-full bg-navy px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4","children":"Skip to content"}],["$","$L7",null,{}],["$","main",null,{"id":"main","className":"flex-1","children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"container-x grid min-h-[60vh] place-items-center py-20 text-center","children":["$","div",null,{"children":[["$","p",null,{"className":"text-sm font-semibold tracking-[0.12em] text-orange uppercase","children":"Page not found"}],["$","h1",null,{"className":"mt-3 text-h1 font-semibold","children":"This stop isn't on our map"}],["$","p",null,{"className":"mx-auto mt-3 max-w-md text-metro","children":"The page may have moved. Head back home to plan your ride."}],["$","$La",null,{"href":"/","className":"inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[background-color,color,border-color,box-shadow,transform] duration-200 active:scale-[0.98] disabled:opacity-45 disabled:active:scale-100 bg-orange text-white hover:bg-orange-600 shadow-[0_8px_20px_-8px_rgb(241_90_36/0.7)] h-12 px-5 text-[15px]  mt-8","children":"Back to home"}]]}]}],[]]}]}],["$","$Lb",null,{}]]}]}]}]]}],"p":"$@c","v":null,"s":"$d"},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#1E234C"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Two-day weekend deal · MMT Go"}],["$","meta","1",{"name":"description","content":"Ride as often as you like on Saturday and Sunday for one price. Made for beach days, family visits and market runs."}],["$","link","2",{"rel":"icon","href":"/mmt-go/brand/icon.png"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$d"}},"u":"$@21","b":"ExQwL07PtanZ-frFXn_FL"}
+22:I[97367,["$2","$3","$4","$5"],"OutletBoundary"]
+15:["$","section","2",{"children":[["$","h2",null,{"className":"mb-2 text-h3 font-bold text-navy","children":"Where it takes you"}],["$","p",null,{"children":"In Tema, go from Community 1 Market to Sakumono beach and back. In Accra, ride from Circle to Accra Central for the weekend crowds. In Kasoa, head to Akweley and Nyanyano for Sunday visits."}]]}]
+16:["$","section","3",{"children":[["$","h2",null,{"className":"mb-2 text-h3 font-bold text-navy","children":"Coming soon"}],["$","p",null,{"children":"The two-day deal is coming soon. Prices will be announced before launch."}]]}]
+17:["$","div",null,{"className":"mx-auto mt-16 max-w-2xl rounded-[24px] bg-surface p-6 sm:p-8","children":[["$","p",null,{"className":"text-sm font-semibold text-muted","children":"Read next"}],["$","$La",null,{"href":"/tips/market-day-in-community-1/","className":"group mt-2 flex items-center justify-between gap-4 text-h4 font-bold hover:text-orange","children":["Market day in Community 1",["$","$L14",null,{"icon":{"name":"arrow-right","size":24,"node":[["path",{"d":"M5 12h14","key":"1ays0h"}],["path",{"d":"m12 5 7 7-7 7","key":"xquz4c"}]]},"className":"size-5 shrink-0 transition group-hover:translate-x-1"}]]}]]}]
+18:["$","$L22",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@23"}]}]
+d:300
+23:null
+21:true
+d:C
+12:"$undefined"
+f:"$undefined"
+c:"$undefined"
+20:"$undefined"
+19:"$undefined"

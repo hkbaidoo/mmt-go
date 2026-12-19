@@ -1,0 +1,36 @@
+1:"$Sreact.fragment"
+2:"/mmt-go/_next/static/chunks/2w05jgpgmj65l.js"
+3:"/mmt-go/_next/static/chunks/1j4v4-q9z9lpj.js"
+4:"/mmt-go/_next/static/chunks/0q0d059lkaszx.js"
+5:"/mmt-go/_next/static/chunks/10yy2vohpr8xu.js"
+6:I[42618,["$2","$3","$4","$5"],"Providers"]
+7:I[3374,["$2","$3","$4","$5"],"Header"]
+8:I[39756,["$2","$3","$4","$5"],"default"]
+9:I[37457,["$2","$3","$4","$5"],"default"]
+a:I[22016,["$2","$3","$4","$5"],""]
+b:I[58234,["$2","$3","$4","$5"],"Footer"]
+12:"$Sreact.suspense"
+13:"/mmt-go/_next/static/chunks/214ad-yq9d2bb.js"
+14:"/mmt-go/_next/static/chunks/1wb47x41wi6st.js"
+15:I[85007,["$2","$3","$4","$5","$13","$14"],"BookingFlow"]
+16:I[97367,["$2","$3","$4","$5"],"OutletBoundary"]
+19:"ViewportBoundary"
+1a:I[97367,["$2","$3","$4","$5"],"$19"]
+1b:"MetadataBoundary"
+1c:I[97367,["$2","$3","$4","$5"],"$1b"]
+1d:I[27201,["$2","$3","$4","$5"],"IconMark"]
+:HL["/mmt-go/_next/static/chunks/2beqvvpfyg2dm.css","style"]
+d:X
+10:X
+10:C
+11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$12",null,{"fallback":["$","div",null,{"className":"container-x py-16 text-muted","children":"Loading buses…"}],"children":["$","$L15",null,{}]}],[["$","script","script-0",{"src":"/mmt-go/_next/static/chunks/214ad-yq9d2bb.js","async":true}],["$","script","script-1",{"src":"/mmt-go/_next/static/chunks/1wb47x41wi6st.js","async":true}]],["$","$L16",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}],"p":"$@18","v":null,"s":"$d"}}]]
+e:[["children",{"s":"book","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@f","v":"$10","s":"$d"},"c":"$Q11"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mmt-go/_next/static/chunks/2beqvvpfyg2dm.css","precedence":"next"}],["$","script","script-0",{"src":"/mmt-go/_next/static/chunks/2w05jgpgmj65l.js","async":true}],["$","script","script-1",{"src":"/mmt-go/_next/static/chunks/1j4v4-q9z9lpj.js","async":true}],["$","script","script-2",{"src":"/mmt-go/_next/static/chunks/0q0d059lkaszx.js","async":true}],["$","script","script-3",{"src":"/mmt-go/_next/static/chunks/10yy2vohpr8xu.js","async":true}]],["$","html",null,{"lang":"en-GH","className":"i5sUPG_variable antialiased","children":["$","body",null,{"className":"flex min-h-dvh flex-col font-sans","children":["$","$L6",null,{"children":[["$","a",null,{"href":"#main","className":"sr-only z-[100] rounded-full bg-navy px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4","children":"Skip to content"}],["$","$L7",null,{}],["$","main",null,{"id":"main","className":"flex-1","children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"container-x grid min-h-[60vh] place-items-center py-20 text-center","children":["$","div",null,{"children":[["$","p",null,{"className":"text-sm font-semibold tracking-[0.12em] text-orange uppercase","children":"Page not found"}],["$","h1",null,{"className":"mt-3 text-h1 font-semibold","children":"This stop isn't on our map"}],["$","p",null,{"className":"mx-auto mt-3 max-w-md text-metro","children":"The page may have moved. Head back home to plan your ride."}],["$","$La",null,{"href":"/","className":"inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[background-color,color,border-color,box-shadow,transform] duration-200 active:scale-[0.98] disabled:opacity-45 disabled:active:scale-100 bg-orange text-white hover:bg-orange-600 shadow-[0_8px_20px_-8px_rgb(241_90_36/0.7)] h-12 px-5 text-[15px]  mt-8","children":"Back to home"}]]}]}],[]]}]}],["$","$Lb",null,{}]]}]}]}]]}],"p":"$@c","v":null,"s":"$d"},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#1E234C"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Book a ride · MMT Go"}],["$","meta","1",{"name":"description","content":"Find your stop, book your ride and track your bus across Tema, Accra, Madina, Adenta, Legon and Kasoa with MMT Go."}],["$","link","2",{"rel":"icon","href":"/mmt-go/brand/icon.png"}],["$","$L1d","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1e","v":null,"s":"$d"}},"u":"$@1f","b":"ExQwL07PtanZ-frFXn_FL"}
+17:null
+d:300
+1f:true
+d:C
+f:"$undefined"
+c:"$undefined"
+1e:"$undefined"
+18:"$undefined"
