@@ -1,0 +1,171 @@
+import type { AreaId } from "@/data/networks";
+
+export interface PopularRoute {
+  routeId: string;
+  area: AreaId;
+  from: string;
+  to: string;
+  image: string;
+  imageAlt: string;
+  label: string;
+}
+
+export const popularRoutes: PopularRoute[] = [
+  {
+    routeId: "T2",
+    area: "tema",
+    from: "Tema Harbour",
+    to: "Community 1",
+    image: "/routes/tema-port.jpg",
+    imageAlt: "Ships and cranes at Tema port",
+    label: "Tema",
+  },
+  {
+    routeId: "M1",
+    area: "madina",
+    from: "Madina",
+    to: "Adenta Barrier",
+    image: "/routes/madina-taxi-rank.jpg",
+    imageAlt: "Taxis and shoppers at the Madina taxi rank",
+    label: "Madina",
+  },
+  {
+    routeId: "L1",
+    area: "legon",
+    from: "Legon Main Gate",
+    to: "37 Station",
+    image: "/routes/university-of-ghana.jpg",
+    imageAlt: "Main entrance to the University of Ghana, Legon",
+    label: "Legon",
+  },
+  {
+    routeId: "K1",
+    area: "kasoa",
+    from: "Kasoa New Market",
+    to: "Amanfro",
+    image: "/routes/kasoa-station.jpg",
+    imageAlt: "Kasoa station on a clear morning",
+    label: "Kasoa",
+  },
+  {
+    routeId: "T1",
+    area: "tema",
+    from: "Community 12",
+    to: "Community 1",
+    image: "/routes/community-1-market.jpg",
+    imageAlt: "Stalls and umbrellas outside Tema Community 1 Market",
+    label: "Tema",
+  },
+];
+
+export const photoCredits = [
+  { title: "Tema port", author: "JulianGrayscales", href: "https://commons.wikimedia.org/wiki/File:Tema_port.jpg" },
+  { title: "Madina Ghana taxi rank", author: "Masssly", href: "https://commons.wikimedia.org/wiki/File:Madina_ghana_taxi_rank.jpg" },
+  {
+    title: "Main entrance to University of Ghana",
+    author: "Forgive Kwashie Agboada",
+    href: "https://commons.wikimedia.org/wiki/File:Main_entrance_to_University_of_Ghana.jpg",
+  },
+  { title: "Kasoa station", author: "Baah Thomas", href: "https://commons.wikimedia.org/wiki/File:Kasoa_station.jpg" },
+];
+
+export interface Article {
+  slug: string;
+  tag: string;
+  title: string;
+  summary: string;
+  image: string;
+  imageAlt: string;
+  readMinutes: number;
+  body: { heading?: string; text: string }[];
+}
+
+export const articles: Article[] = [
+  {
+    slug: "keep-your-trip-handy-offline",
+    tag: "What's new",
+    title: "Keep your trip handy offline",
+    summary: "Save your QR ticket before you leave home, so a weak signal at the stop never slows you down.",
+    image: "/stories/rider-phone.jpg",
+    imageAlt: "A smiling rider checks her phone beside an MMT Go bus",
+    readMinutes: 3,
+    body: [
+      { text: "Network coverage can dip at busy stations and on the edge of town. Your MMT Go ticket is a QR code, so once it is on your phone you can board without any data at all." },
+      { heading: "Save it in two taps", text: "After booking, choose Download ticket. The image lands in your photos or downloads folder. You can also open My Trips at any time: tickets are stored on your device." },
+      { heading: "Board with confidence", text: "Turn your screen brightness up and hold the code flat for the driver's scanner. If your phone battery is low, a printed copy works just as well." },
+      { heading: "Changed plans?", text: "Open My Trips to view or cancel a booking. Cancelled tickets stop scanning straight away." },
+    ],
+  },
+  {
+    slug: "getting-around-tema-community-1",
+    tag: "Local guide",
+    title: "Getting around Tema Community 1",
+    summary: "The market, the roundabout and the fastest links to the Harbour, Kpone and Sakumono.",
+    image: "/hero/community-1-market.jpg",
+    imageAlt: "Shoppers outside Tema Community 1 Market",
+    readMinutes: 4,
+    body: [
+      { text: "Community 1 is where three Tema lines meet. The market draws a crowd from early morning, so it pays to know which stop you need." },
+      { heading: "Three lines, one roundabout", text: "T1 loops through Communities 12, 8 and 7. T2 runs straight along the coast road from Tema Harbour to Kpone and Michel Camp. T3 links Community 2 with Sakumono." },
+      { heading: "Market days", text: "Saturdays are the busiest. Buses before 7:30 am and after 10 am are the quietest, and fares stay the same all day." },
+      { heading: "Changing buses", text: "Get off at Community 1 and stay on the same side of the roundabout: T1, T2 and T3 all share the stop." },
+    ],
+  },
+  {
+    slug: "making-your-daily-commute-easier",
+    tag: "Commuter tips",
+    title: "Making your daily commute easier",
+    summary: "Small habits that take the stress out of rush hour, from the first bus to the ride home.",
+    image: "/stories/bus-coast.jpg",
+    imageAlt: "An MMT Go bus on a coastal road",
+    readMinutes: 3,
+    body: [
+      { text: "Peak hours on weekdays run from 6:30 to 9:00 in the morning and 4:30 to 7:00 in the evening. Seats sell faster then, so book the night before." },
+      { heading: "Book the same bus every day", text: "Pick a departure you can make comfortably and stick to it. Regular riders get to know the driver and the stop, and so does your morning." },
+      { heading: "Check the bus before you leave", text: "Track your bus from My Trips. Leave the house when the ETA matches your walk to the stop." },
+      { heading: "Coming soon: weekly passes", text: "One pass will cover a whole week of rides on your regular route. Tap Notify me on the home page to hear first." },
+    ],
+  },
+  {
+    slug: "how-to-track-your-bus",
+    tag: "How to",
+    title: "How to track your bus",
+    summary: "Follow your bus on the map, see how many stops are left and know exactly when to walk out.",
+    image: "/stories/bus-angle.jpg",
+    imageAlt: "An orange and white MMT Go bus",
+    readMinutes: 2,
+    body: [
+      { text: "Every MMT Go booking comes with live tracking. Open My Trips and choose Track bus, or tap the map on the home page." },
+      { heading: "Read the map", text: "The orange marker is your bus. The navy dot is your stop. The card in the corner shows the minutes to your stop, how many stops are left and the next stop." },
+      { heading: "Change your stop", text: "Tap any stop on the line to see when the bus will reach it. Pinch or use the plus and minus buttons to zoom." },
+      { heading: "Go full screen", text: "Use the expand button in the corner for a bigger map while you wait." },
+    ],
+  },
+];
+
+export const faqs = [
+  {
+    q: "How do I book a ride?",
+    a: "Choose your area, your pickup and drop-off stops, the date and the number of riders, then tap Search buses. Pick a departure, add passenger details and confirm. Your QR ticket appears straight away.",
+  },
+  {
+    q: "Which areas does MMT Go serve?",
+    a: "Tema, Accra, Madina, Adenta, Legon and Kasoa, with more of Greater Accra coming soon. Each area only shows stops that its buses actually connect.",
+  },
+  {
+    q: "How do I pay?",
+    a: "MTN Mobile Money, Telecel Cash, AT Money or a bank card. In this prototype payments are simulated: no money is taken and no payment details are collected.",
+  },
+  {
+    q: "Do I need data to use my ticket?",
+    a: "No. Download your QR ticket or keep it in My Trips; the code works offline at the door.",
+  },
+  {
+    q: "Can I cancel a booking?",
+    a: "Yes. Open My Trips, choose the booking and tap Cancel. Cancelled tickets can no longer be scanned.",
+  },
+  {
+    q: "How accurate is bus tracking?",
+    a: "Tracking shows where your bus is along its route and estimates arrival from its speed. This prototype uses simulated GPS; live tracking will use the buses' on-board units.",
+  },
+];
