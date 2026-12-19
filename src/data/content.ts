@@ -67,6 +67,11 @@ export const photoCredits = [
     href: "https://commons.wikimedia.org/wiki/File:Main_entrance_to_University_of_Ghana.jpg",
   },
   { title: "Kasoa station", author: "Baah Thomas", href: "https://commons.wikimedia.org/wiki/File:Kasoa_station.jpg" },
+  {
+    title: "Young man with smartphone and coffee (Pexels)",
+    author: "Ketut Subiyanto",
+    href: "https://www.pexels.com/photo/positive-young-black-man-with-smartphone-and-takeaway-coffee-in-city-park-4559601/",
+  },
 ];
 
 export interface Article {

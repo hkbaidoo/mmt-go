@@ -20,9 +20,9 @@ const slides = [
     className: "object-[78%_50%] sm:object-[70%_50%]",
   },
   {
-    src: "/hero/rider-buying-ticket.jpg",
-    alt: "A smiling commuter buys an MMT Go ticket on his phone at an Accra bus stop",
-    className: "object-[74%_50%] sm:object-[70%_40%]",
+    src: "/hero/rider-phone-coffee.jpg",
+    alt: "A young man smiles at his phone as he buys a ticket on his way to work",
+    className: "object-[66%_30%] sm:object-[62%_32%]",
   },
 ];
 

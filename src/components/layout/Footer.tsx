@@ -153,7 +153,7 @@ export function Footer() {
       </div>
       <Dialog open={credits} onClose={() => setCredits(false)} title="Photo credits">
         <p className="text-[15px] text-muted">
-          Route photographs from Wikimedia Commons, resized and cropped under{" "}
+          Hero photo from Pexels under the Pexels License. Route photographs from Wikimedia Commons, resized and cropped under{" "}
           <a className="font-semibold text-navy underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">
             CC BY-SA 4.0
           </a>
