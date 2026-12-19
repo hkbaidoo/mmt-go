@@ -56,3 +56,14 @@ export function distanceBefore(route: Route, stop: string, minutes: number) {
   const target = route.stopDistance[route.stops.indexOf(stop)];
   return Math.max(0, target - (minutes / route.durationMin) * route.line.length);
 }
+
+/**
+ * Where to put a demo bus so it is `minutes` from `stop`. Near the first stop of a line the bus
+ * approaches on its way back (direction -1), so the ETA is short instead of a full round trip.
+ */
+export function approachFor(route: Route, stop: string, minutes: number): { distance: number; direction: 1 | -1 } {
+  const target = route.stopDistance[Math.max(0, route.stops.indexOf(stop))];
+  const gap = (minutes / route.durationMin) * route.line.length;
+  if (target - gap >= 0) return { distance: target - gap, direction: 1 };
+  return { distance: Math.min(route.line.length, target + gap), direction: -1 };
+}

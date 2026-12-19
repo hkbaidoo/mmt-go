@@ -2,12 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
-import { useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Listbox } from "@/components/ui/Listbox";
 import { areas, type AreaId } from "@/data/networks";
 import { asset } from "@/lib/asset";
 import { destinationsFrom, isValidTrip, stopsInArea } from "@/lib/routes";
 import { formatDate, searchHref, todayISO, type SearchQuery, type TripType } from "@/lib/journey";
+import { setTripSelection } from "@/lib/selection";
 
 interface Props {
   initial?: Partial<SearchQuery>;
@@ -36,6 +37,11 @@ export function BookingWidget({ initial, compact, onSearch }: Props) {
   const [trip, setTrip] = useState<TripType>(initial?.trip ?? "oneway");
   const [spin, setSpin] = useState(0);
   const [error, setError] = useState("");
+
+  // On the homepage, the tracking map follows the area and stops chosen here.
+  useEffect(() => {
+    if (!compact) setTripSelection({ area, from, to });
+  }, [compact, area, from, to]);
 
   const fromOptions = useMemo(() => stopsInArea(area).map((s) => ({ value: s, label: s })), [area]);
   const toOptions = useMemo(() => destinationsFrom(area, from).map((s) => ({ value: s, label: s })), [area, from]);

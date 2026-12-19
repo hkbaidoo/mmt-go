@@ -171,10 +171,6 @@ export const faqs = [
     a: "MTN Mobile Money, Telecel Cash, AT Money or a bank card. You approve mobile money payments on your phone, and fares are always shown in Ghana cedis before you pay.",
   },
   {
-    q: "Do I need data or a printed ticket to board?",
-    a: "No. Your QR ticket is saved in My Trips and works offline. Download it as an image for extra peace of mind, turn your screen brightness up and show it to the driver when you board.",
-  },
-  {
     q: "Where can I find my booking?",
     a: "Open My Trips from the top of any page. Bookings are kept on the device and browser you booked with, so clearing your browser data removes them.",
   },
@@ -189,9 +185,5 @@ export const faqs = [
   {
     q: "What if my camera won\u2019t open when I scan a ticket?",
     a: "Allow camera access in your browser settings, or choose Upload QR image in My Trips and pick a saved ticket or a clear screenshot. Images are checked on your device and never uploaded.",
-  },
-  {
-    q: "Is this a real service?",
-    a: "Not yet. MMT Go is a prototype: routes, times and fares are examples, payments are simulated and no seat is reserved. Nothing you enter leaves your browser.",
   },
 ];

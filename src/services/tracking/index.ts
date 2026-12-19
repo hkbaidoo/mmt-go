@@ -5,7 +5,7 @@ import { SimulatedTracking } from "./simulated";
 import type { TrackingProvider, VehicleState } from "./types";
 
 export * from "./types";
-export { arrivalAt, distanceBefore } from "./eta";
+export { approachFor, arrivalAt, distanceBefore } from "./eta";
 
 /**
  * The single tracking provider used by the app.

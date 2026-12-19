@@ -7,7 +7,7 @@ import type * as Leaflet from "leaflet";
 import { MAP_HEIGHT, networks, type NetworkId } from "@/data/networks";
 import { pointAlong, type Point } from "@/lib/geometry";
 import { routeById, routesInNetwork } from "@/lib/routes";
-import { arrivalAt, distanceBefore, simulation, tracking, useVehicle } from "@/services/tracking";
+import { approachFor, arrivalAt, simulation, tracking, useVehicle } from "@/services/tracking";
 import { BUS_GLYPH, HUB_PIN, ROADS_BOUNDS, roadsSvg } from "./roads";
 
 export interface TrackingMapProps {
@@ -52,7 +52,8 @@ export function TrackingMap({ network, routeId, stop, onSelect, demoEtaMinutes, 
   // Demo placement: bus a few minutes away from the chosen stop when the map first appears.
   useEffect(() => {
     if (demoEtaMinutes == null) return;
-    simulation.place(routeId, distanceBefore(route, stop, demoEtaMinutes), 1);
+    const { distance, direction } = approachFor(route, stop, demoEtaMinutes);
+    simulation.place(routeId, distance, direction);
     // Only on first mount for this route.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [routeId]);
