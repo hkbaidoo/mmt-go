@@ -95,6 +95,7 @@ export function TripsView() {
                   <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-metro">
                     <li className="flex items-center gap-1.5"><CalendarDays className="size-4 text-orange" />{formatDate(b.date)} · {b.departAt}</li>
                     <li className="flex items-center gap-1.5"><Bus className="size-4 text-orange" />{b.passengers.length} rider{b.passengers.length > 1 ? "s" : ""}</li>
+                    {b.returnLeg && <li>Return {b.returnLeg.departAt}</li>}
                     <li className="font-semibold text-navy">{cedis(b.total)}</li>
                   </ul>
                   <div className="mt-5 flex flex-wrap gap-2">

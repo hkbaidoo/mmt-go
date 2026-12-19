@@ -22,6 +22,9 @@ export function TicketDialog({ booking, onClose }: { booking: Booking | null; on
           <dl className="mt-5 space-y-3 text-[15px]">
             <div className="flex justify-between gap-4"><dt className="text-muted">Trip</dt><dd className="text-right font-semibold">{booking.from} → {booking.to}</dd></div>
             <div className="flex justify-between gap-4"><dt className="text-muted">When</dt><dd className="font-semibold">{formatDate(booking.date)} · {booking.departAt}</dd></div>
+            {booking.returnLeg && (
+              <div className="flex justify-between gap-4"><dt className="text-muted">Return</dt><dd className="text-right font-semibold">{booking.returnLeg.departAt} – {booking.returnLeg.arriveAt} · MMT {booking.returnLeg.routeId}</dd></div>
+            )}
             <div className="flex justify-between gap-4"><dt className="text-muted">Bus</dt><dd className="font-semibold">MMT {booking.routeId}</dd></div>
             <div className="flex justify-between gap-4"><dt className="text-muted">Riders</dt><dd className="text-right font-semibold">{booking.passengers.map((p) => p.name).join(", ")}</dd></div>
             <div className="flex justify-between gap-4"><dt className="text-muted">Paid</dt><dd className="font-semibold">{cedis(booking.total)} · {paymentLabels[booking.payment]}</dd></div>

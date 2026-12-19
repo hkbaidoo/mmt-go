@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, Bus, Check, ChevronLeft, ChevronRight, Clock, CreditCard, Download, Loader2, MapPin, Pencil, ShieldCheck, Smartphone, Ticket, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bus, Check, ChevronLeft, ChevronRight, Clock, CreditCard, Download, Loader2, MapPin, Pencil, RotateCcw, ShieldCheck, Smartphone, Ticket, Users } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { areas, type AreaId } from "@/data/networks";
 import { areaById, isValidTrip, routeById, stopsBetween } from "@/lib/routes";
-import { cedis, formatDate, formatDuration, fromISO, searchDepartures, searchHref, toISO, todayISO, type Departure, type SearchQuery } from "@/lib/journey";
+import { cedis, formatDate, formatDuration, fromHHMM, fromISO, searchDepartures, searchHref, toISO, todayISO, type Departure, type SearchQuery } from "@/lib/journey";
 import { newReference, paymentLabels, saveBooking, type Booking, type PaymentMethod } from "@/lib/bookings";
 import { downloadTicket, encodeTicket, ticketFromBooking } from "@/lib/ticket";
 import { BookingWidget } from "./BookingWidget";
@@ -23,7 +23,14 @@ function readQuery(params: URLSearchParams): SearchQuery | null {
   const date = params.get("date") ?? todayISO();
   const pax = Number(params.get("pax") ?? 1);
   if (!area || !areas.some((a) => a.id === area) || !isValidTrip(area, from, to)) return null;
-  return { area, from, to, date: /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= todayISO() ? date : todayISO(), passengers: Math.min(6, Math.max(1, pax || 1)) };
+  return {
+    area,
+    from,
+    to,
+    date: /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= todayISO() ? date : todayISO(),
+    passengers: Math.min(6, Math.max(1, pax || 1)),
+    trip: params.get("trip") === "return" ? "return" : "oneway",
+  };
 }
 
 export function BookingFlow() {
@@ -32,6 +39,8 @@ export function BookingFlow() {
   const query = useMemo(() => readQuery(new URLSearchParams(params.toString())), [params]);
   const [step, setStep] = useState(0);
   const [selected, setSelected] = useState<Departure | null>(null);
+  const [returnDep, setReturnDep] = useState<Departure | null>(null);
+  const [leg, setLeg] = useState<"out" | "return">("out");
   const [passengers, setPassengers] = useState<string[]>([]);
   const [contact, setContact] = useState({ phone: "", email: "" });
   const [payment, setPayment] = useState<PaymentMethod>("mtn");
@@ -39,7 +48,7 @@ export function BookingFlow() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [step]);
+  }, [step, leg]);
 
   if (!query) {
     return (
@@ -53,7 +62,12 @@ export function BookingFlow() {
     );
   }
 
-  const total = selected ? selected.fare * query.passengers : 0;
+  const isReturn = query.trip === "return";
+  const total = selected ? (selected.fare + (isReturn && returnDep ? returnDep.fare : 0)) * query.passengers : 0;
+  const toPassengers = () => {
+    setPassengers((p) => Array.from({ length: query.passengers }, (_, i) => p[i] ?? ""));
+    setStep(1);
+  };
 
   const confirm = (b: Booking) => {
     saveBooking(b);
@@ -66,28 +80,42 @@ export function BookingFlow() {
       <Progress step={step} />
       <AnimatePresence mode="wait">
         <motion.div
-          key={step}
+          key={`${step}-${leg}`}
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         >
-          {step === 0 && (
+          {step === 0 && leg === "out" && (
             <Results
               query={query}
               onSearch={(q) => {
                 setSelected(null);
+                setReturnDep(null);
                 router.replace(searchHref(q), { scroll: false });
               }}
               onSelect={(d) => {
                 setSelected(d);
-                setPassengers((p) => Array.from({ length: query.passengers }, (_, i) => p[i] ?? ""));
-                setStep(1);
+                setReturnDep(null);
+                if (isReturn) setLeg("return");
+                else toPassengers();
+              }}
+            />
+          )}
+          {step === 0 && leg === "return" && selected && (
+            <Results
+              query={{ ...query, from: query.to, to: query.from }}
+              returnAfter={selected}
+              onBack={() => setLeg("out")}
+              onSearch={() => undefined}
+              onSelect={(d) => {
+                setReturnDep(d);
+                toPassengers();
               }}
             />
           )}
           {step === 1 && selected && (
-            <Layout query={query} dep={selected} total={total} onBack={() => setStep(0)}>
+            <Layout query={query} dep={selected} ret={isReturn ? returnDep : null} total={total} onBack={() => setStep(0)}>
               <PassengerForm
                 passengers={passengers}
                 contact={contact}
@@ -100,10 +128,10 @@ export function BookingFlow() {
             </Layout>
           )}
           {step === 2 && selected && (
-            <Layout query={query} dep={selected} total={total} onBack={() => setStep(1)}>
+            <Layout query={query} dep={selected} ret={isReturn ? returnDep : null} total={total} onBack={() => setStep(1)}>
               <Review
                 query={query}
-                dep={selected}
+                farePerRider={selected.fare + (isReturn && returnDep ? returnDep.fare : 0)}
                 passengers={passengers}
                 contact={contact}
                 total={total}
@@ -126,6 +154,17 @@ export function BookingFlow() {
                     passengers: passengers.map((name) => ({ name: name.trim() })),
                     contact: { phone: contact.phone.trim(), email: contact.email.trim() || undefined },
                     farePerRider: selected.fare,
+                    returnLeg:
+                      isReturn && returnDep
+                        ? {
+                            routeId: returnDep.routeId,
+                            towards: returnDep.towards,
+                            departAt: returnDep.departAt,
+                            arriveAt: returnDep.arriveAt,
+                            minutes: returnDep.minutes,
+                            fare: returnDep.fare,
+                          }
+                        : undefined,
                     total,
                     payment,
                     createdAt: new Date().toISOString(),
@@ -167,16 +206,33 @@ function Progress({ step }: { step: number }) {
 
 /* ---------------- Step 1: results ---------------- */
 
-function Results({ query, onSearch, onSelect }: { query: SearchQuery; onSearch: (q: SearchQuery) => void; onSelect: (d: Departure) => void }) {
+function Results({
+  query,
+  onSearch,
+  onSelect,
+  returnAfter,
+  onBack,
+}: {
+  query: SearchQuery;
+  onSearch: (q: SearchQuery) => void;
+  onSelect: (d: Departure) => void;
+  /** Return leg: only buses leaving at least 15 minutes after this outbound arrival. */
+  returnAfter?: Departure;
+  onBack?: () => void;
+}) {
   const [editing, setEditing] = useState(false);
   const [result, setResult] = useState<{ key: string; list: Departure[] } | null>(null);
-  const key = `${query.area}|${query.from}|${query.to}|${query.date}|${query.passengers}`;
+  const key = `${query.area}|${query.from}|${query.to}|${query.date}|${query.passengers}|${returnAfter?.id ?? ""}`;
   const loading = result?.key !== key;
   const list = result?.list ?? [];
 
   // Simulated network request so loading states are visible.
   useEffect(() => {
-    const t = window.setTimeout(() => setResult({ key, list: searchDepartures(query) }), 450);
+    const t = window.setTimeout(() => {
+      let found = searchDepartures(query);
+      if (returnAfter) found = found.filter((d) => fromHHMM(d.departAt) >= fromHHMM(returnAfter.arriveAt) + 15);
+      setResult({ key, list: found });
+    }, 450);
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
@@ -193,7 +249,16 @@ function Results({ query, onSearch, onSelect }: { query: SearchQuery; onSearch: 
     <div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-semibold text-orange">{areaById(query.area)?.name}</p>
+          {returnAfter && onBack && (
+            <button type="button" onClick={onBack} className="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-navy">
+              <ArrowLeft className="size-4" />
+              Change outbound bus ({returnAfter.departAt})
+            </button>
+          )}
+          <p className="text-sm font-semibold text-orange">
+            {areaById(query.area)?.name}
+            {query.trip === "return" && (returnAfter ? " · Return journey" : " · Outbound journey")}
+          </p>
           <h1 className="mt-1 text-[28px] leading-tight font-bold sm:text-[40px]">
             {query.from} <span className="text-orange">→</span> {query.to}
           </h1>
@@ -201,10 +266,12 @@ function Results({ query, onSearch, onSelect }: { query: SearchQuery; onSearch: 
             {formatDate(query.date, { weekday: "long", day: "numeric", month: "long" })} · {query.passengers} adult{query.passengers > 1 ? "s" : ""}
           </p>
         </div>
-        <button type="button" onClick={() => setEditing((e) => !e)} className={buttonClass("outline", "sm")} aria-expanded={editing}>
-          <Pencil className="size-4" />
-          {editing ? "Close" : "Edit search"}
-        </button>
+        {!returnAfter && (
+          <button type="button" onClick={() => setEditing((e) => !e)} className={buttonClass("outline", "sm")} aria-expanded={editing}>
+            <Pencil className="size-4" />
+            {editing ? "Close" : "Edit search"}
+          </button>
+        )}
       </div>
       <AnimatePresence initial={false}>
         {editing && (
@@ -223,7 +290,7 @@ function Results({ query, onSearch, onSelect }: { query: SearchQuery; onSearch: 
         )}
       </AnimatePresence>
 
-      <div className="mt-8 flex items-center gap-2">
+      <div className={`mt-8 flex items-center gap-2 ${returnAfter ? "hidden" : ""}`}>
         <button type="button" onClick={() => shiftDay(-1)} disabled={query.date <= todayISO()} className="grid size-10 shrink-0 place-items-center rounded-full border border-line disabled:opacity-35" aria-label="Previous day">
           <ChevronLeft className="size-5" />
         </button>
@@ -255,10 +322,14 @@ function Results({ query, onSearch, onSelect }: { query: SearchQuery; onSearch: 
         ) : list.length === 0 ? (
           <div className="rounded-[24px] border border-line px-6 py-14 text-center">
             <Bus className="mx-auto size-10 text-orange" strokeWidth={1.6} />
-            <h2 className="mt-4 text-xl font-bold">No more buses on this day</h2>
-            <p className="mx-auto mt-2 max-w-sm text-metro">The last bus has left. Buses run from 5:30 am to 9:30 pm every day.</p>
-            <button type="button" onClick={() => shiftDay(1)} className={`${buttonClass("primary")} mt-6`}>
-              See tomorrow&apos;s buses
+            <h2 className="mt-4 text-xl font-bold">{returnAfter ? "No return buses left that day" : "No more buses on this day"}</h2>
+            <p className="mx-auto mt-2 max-w-sm text-metro">
+              {returnAfter
+                ? "Choose an earlier outbound bus to leave time for the trip back. Buses run until 9:30 pm."
+                : "The last bus has left. Buses run from 5:30 am to 9:30 pm every day."}
+            </p>
+            <button type="button" onClick={() => (returnAfter ? onBack?.() : shiftDay(1))} className={`${buttonClass("primary")} mt-6`}>
+              {returnAfter ? "Choose another outbound bus" : "See tomorrow\u2019s buses"}
             </button>
           </div>
         ) : (
@@ -329,7 +400,21 @@ function DepartureRow({ d, riders, onSelect }: { d: Departure; riders: number; o
 
 /* ---------------- Shared layout with trip summary ---------------- */
 
-function Layout({ query, dep, total, onBack, children }: { query: SearchQuery; dep: Departure; total: number; onBack: () => void; children: React.ReactNode }) {
+function Layout({
+  query,
+  dep,
+  ret,
+  total,
+  onBack,
+  children,
+}: {
+  query: SearchQuery;
+  dep: Departure;
+  ret?: Departure | null;
+  total: number;
+  onBack: () => void;
+  children: React.ReactNode;
+}) {
   const route = routeById(dep.routeId)!;
   const via = stopsBetween(route, query.from, query.to).slice(1, -1);
   return (
@@ -350,7 +435,17 @@ function Layout({ query, dep, total, onBack, children }: { query: SearchQuery; d
           <li className="flex gap-3"><Clock className="mt-0.5 size-4 shrink-0 text-orange" />{formatDate(query.date)} · {dep.departAt} – {dep.arriveAt}</li>
           <li className="flex gap-3"><Bus className="mt-0.5 size-4 shrink-0 text-orange" />MMT {dep.routeId} towards {dep.towards}</li>
           <li className="flex gap-3"><MapPin className="mt-0.5 size-4 shrink-0 text-orange" />{via.length ? `Via ${via.join(", ")}` : "Direct, no stops between"}</li>
-          <li className="flex gap-3"><Users className="mt-0.5 size-4 shrink-0 text-orange" />{query.passengers} adult{query.passengers > 1 ? "s" : ""} × {cedis(dep.fare)}</li>
+          {ret && (
+            <li className="flex gap-3">
+              <RotateCcw className="mt-0.5 size-4 shrink-0 text-orange" />
+              Return {ret.departAt} – {ret.arriveAt} · MMT {ret.routeId}
+            </li>
+          )}
+          <li className="flex gap-3">
+            <Users className="mt-0.5 size-4 shrink-0 text-orange" />
+            {query.passengers} adult{query.passengers > 1 ? "s" : ""} × {cedis(dep.fare + (ret?.fare ?? 0))}
+            {ret ? " return" : ""}
+          </li>
         </ul>
         <div className="mt-6 flex items-baseline justify-between border-t border-line pt-5">
           <span className="font-semibold">Total</span>
@@ -471,7 +566,7 @@ const methods: { id: PaymentMethod; icon: React.ElementType; hint: string; color
 
 function Review({
   query,
-  dep,
+  farePerRider,
   passengers,
   contact,
   total,
@@ -481,7 +576,7 @@ function Review({
   onPaid,
 }: {
   query: SearchQuery;
-  dep: Departure;
+  farePerRider: number;
   passengers: string[];
   contact: { phone: string; email: string };
   total: number;
@@ -542,7 +637,7 @@ function Review({
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[15px] text-metro">
-          {query.passengers} × {cedis(dep.fare)} = <span className="text-xl font-bold text-navy">{cedis(total)}</span>
+          {query.passengers} × {cedis(farePerRider)} = <span className="text-xl font-bold text-navy">{cedis(total)}</span>
         </p>
         <button type="button" onClick={pay} disabled={paying} className={`${buttonClass("primary", "lg")} w-full sm:w-auto`} aria-live="polite">
           {paying ? (
@@ -604,6 +699,14 @@ function Confirmation({ booking }: { booking: Booking }) {
                 <dt className="text-sm text-muted">Bus</dt>
                 <dd className="font-semibold">MMT {booking.routeId} to {booking.towards}</dd>
               </div>
+              {booking.returnLeg && (
+                <div className="col-span-2">
+                  <dt className="text-sm text-muted">Return</dt>
+                  <dd className="font-semibold">
+                    {booking.to} → {booking.from} · {booking.returnLeg.departAt} – {booking.returnLeg.arriveAt} · MMT {booking.returnLeg.routeId}
+                  </dd>
+                </div>
+              )}
               <div>
                 <dt className="text-sm text-muted">Total fare</dt>
                 <dd className="font-semibold">{cedis(booking.total)} · {paymentLabels[booking.payment]}</dd>

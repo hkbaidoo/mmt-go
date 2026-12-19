@@ -25,6 +25,8 @@ export interface Booking {
   passengers: Passenger[];
   contact: { phone: string; email?: string };
   farePerRider: number;
+  /** Present for round trips: the bus back from `to` to `from` on the same day. */
+  returnLeg?: { routeId: string; towards: string; departAt: string; arriveAt: string; minutes: number; fare: number };
   total: number;
   payment: PaymentMethod;
   createdAt: string;

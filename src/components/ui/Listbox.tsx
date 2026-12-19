@@ -22,6 +22,8 @@ interface ListboxProps<T extends string | number> {
   align?: "left" | "right";
   disabled?: boolean;
   emptyText?: string;
+  /** Custom trigger content (e.g. the tab-style area picker). */
+  renderTrigger?: (current: Option<T> | undefined) => ReactNode;
 }
 
 /** Accessible select-only combobox with an animated menu (WAI-ARIA listbox pattern). */
@@ -36,6 +38,7 @@ export function Listbox<T extends string | number>({
   align = "left",
   disabled,
   emptyText = "No options",
+  renderTrigger,
 }: ListboxProps<T>) {
   const id = useId();
   const [open, setOpen] = useState(false);
@@ -118,13 +121,19 @@ export function Listbox<T extends string | number>({
         disabled={disabled}
         onClick={() => (open ? setOpen(false) : openMenu())}
         onKeyDown={onKey}
-        className={`group flex w-full items-center gap-3 text-left outline-none ${className}`}
+        className={`group flex w-full items-center gap-[13px] text-left outline-none ${className}`}
       >
-        {icon && <span className="shrink-0 text-orange">{icon}</span>}
-        <span className="min-w-0 flex-1">
-          <span className="block text-xs font-medium text-muted">{label}</span>
-          <span className="block truncate text-[15px] font-bold text-navy">{current?.label ?? "Select"}</span>
-        </span>
+        {renderTrigger ? (
+          renderTrigger(current)
+        ) : (
+          <>
+            {icon && <span className="grid shrink-0 place-items-center">{icon}</span>}
+            <span className="min-w-0 flex-1">
+              <span className="block text-[13px] leading-4 tracking-[-0.006em] text-metro">{label}</span>
+              <span className="mt-1.5 block truncate text-[16.5px] leading-5 font-bold tracking-[-0.023em] text-navy">{current?.label ?? "Select"}</span>
+            </span>
+          </>
+        )}
       </button>
       <AnimatePresence>
         {open && (

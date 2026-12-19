@@ -9,7 +9,11 @@ export interface SearchQuery {
   /** yyyy-mm-dd in local time. */
   date: string;
   passengers: number;
+  /** One-way or return journey. */
+  trip?: TripType;
 }
+
+export type TripType = "oneway" | "return";
 
 export interface Departure {
   id: string;
@@ -30,6 +34,7 @@ export const CAPACITY = 45;
 /** URL of the booking results page for a search. */
 export function searchHref(q: SearchQuery) {
   const p = new URLSearchParams({ area: q.area, from: q.from, to: q.to, date: q.date, pax: String(q.passengers) });
+  if (q.trip === "return") p.set("trip", "return");
   return `/book/?${p.toString()}`;
 }
 const FIRST_BUS = 5 * 60 + 30;

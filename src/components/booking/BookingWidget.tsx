@@ -2,20 +2,26 @@
 
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
-import { ArrowUpDown, CalendarDays, MapPin, Navigation, Search, Users } from "lucide-react";
 import { useId, useMemo, useRef, useState } from "react";
 import { Listbox } from "@/components/ui/Listbox";
 import { areas, type AreaId } from "@/data/networks";
+import { asset } from "@/lib/asset";
 import { destinationsFrom, isValidTrip, stopsInArea } from "@/lib/routes";
-import { formatDate, searchHref, todayISO, type SearchQuery } from "@/lib/journey";
+import { formatDate, searchHref, todayISO, type SearchQuery, type TripType } from "@/lib/journey";
 
 interface Props {
   initial?: Partial<SearchQuery>;
-  /** Compact layout for the results page header. */
+  /** Flat variant for the results page (no drop shadow). */
   compact?: boolean;
   onSearch?: (q: SearchQuery) => void;
 }
 
+/* eslint-disable @next/next/no-img-element */
+const Icon = ({ name, w = 21, h = 21 }: { name: string; w?: number; h?: number }) => (
+  <img src={asset(`/figma/${name}.svg`)} alt="" width={w} height={h} className="shrink-0" />
+);
+
+/** Figma "Frame 2" (16:1433): area + trip type tabs above the "Find a bus" bar. */
 export function BookingWidget({ initial, compact, onSearch }: Props) {
   const router = useRouter();
   const dateId = useId();
@@ -27,6 +33,7 @@ export function BookingWidget({ initial, compact, onSearch }: Props) {
   const [to, setTo] = useState(initial?.to && isValidTrip(startArea, from, initial.to) ? initial.to : areaDef.defaultTrip[1]);
   const [date, setDate] = useState(initial?.date && initial.date >= todayISO() ? initial.date : todayISO());
   const [pax, setPax] = useState(Math.min(6, Math.max(1, initial?.passengers ?? 1)));
+  const [trip, setTrip] = useState<TripType>(initial?.trip ?? "oneway");
   const [spin, setSpin] = useState(0);
   const [error, setError] = useState("");
 
@@ -60,105 +67,139 @@ export function BookingWidget({ initial, compact, onSearch }: Props) {
       setError("Choose two different stops on the same line.");
       return;
     }
-    const q: SearchQuery = { area, from, to, date, passengers: pax };
+    const q: SearchQuery = { area, from, to, date, passengers: pax, trip };
     if (onSearch) onSearch(q);
     else router.push(searchHref(q));
   };
 
   const openPicker = () => {
-    const el = dateInput.current;
-    if (!el) return;
     try {
-      el.showPicker();
+      dateInput.current?.showPicker();
     } catch {
-      el.focus();
+      dateInput.current?.focus();
     }
   };
 
-  const cell = "relative px-5 py-4 xl:py-0";
-  const divider = "border-line xl:border-l";
+  const tripTab = (t: TripType, label: string) => {
+    const on = trip === t;
+    return (
+      <button
+        type="button"
+        role="radio"
+        aria-checked={on}
+        onClick={() => setTrip(t)}
+        className={`flex h-[55px] items-center gap-[3px] rounded-t-[14px] px-3 text-[13px] font-semibold tracking-[-0.011em] whitespace-nowrap transition-colors sm:px-[25px] sm:text-[14px] ${
+          on ? "bg-white text-orange" : "bg-[#f0f0f0] text-navy hover:bg-[#e8e8e8]"
+        }`}
+      >
+        {on && <Icon name="radio-on" w={24} h={24} />}
+        {label}
+      </button>
+    );
+  };
+
+  const field = "relative min-w-0 px-[23px] py-[9px]";
   return (
-    <form
-      onSubmit={submit}
-      aria-label="Find a bus"
-      className={`relative rounded-[24px] bg-white ${compact ? "border border-line" : "shadow-[0_24px_60px_-24px_rgb(18_21_49/0.35)]"}`}
-    >
-      <div className="grid grid-cols-1 divide-y divide-line md:grid-cols-2 md:divide-y-0 xl:flex xl:h-[96px] xl:items-center xl:divide-y-0 xl:py-3 xl:pr-3">
-        <div className={`${cell} md:col-span-2 md:border-b md:border-line xl:w-[168px] xl:shrink-0 xl:border-b-0`}>
+    <form onSubmit={submit} aria-label="Find a bus" className="relative">
+      {/* Tabs: area picker + trip type */}
+      <div className="flex items-end">
+        <div className="min-w-0 flex-1 sm:flex-none">
           <Listbox
             label="Service area"
             value={area}
             onChange={changeArea}
             options={areas.map((a) => ({ value: a.id, label: a.name }))}
-            icon={<Navigation className="size-5" />}
-            className="h-12 xl:h-[60px]"
+            className="h-[55px] gap-2 rounded-t-[14px] border-r border-[#eee] bg-white px-4 sm:px-[19px]"
+            renderTrigger={(current) => (
+              <>
+                <Icon name="icon-pin" />
+                <span className="text-[13px] tracking-[-0.006em] text-metro">Area</span>
+                <span className="truncate text-[16px] font-bold tracking-[-0.02em] text-navy">{current?.label}</span>
+                <Icon name="icon-chevron-down" w={15} h={13} />
+              </>
+            )}
           />
         </div>
-        <div className={`relative md:col-span-2 md:grid md:grid-cols-2 md:border-b md:border-line xl:flex xl:min-w-0 xl:flex-[2.2] xl:border-b-0 ${divider}`}>
-          <div className={`${cell} border-b border-line md:border-b-0 xl:min-w-0 xl:flex-1`}>
-            <Listbox label="From stop" value={from} onChange={changeFrom} options={fromOptions} icon={<MapPin className="size-5" />} className="h-12 pr-10 xl:h-[60px] xl:pr-6" />
-          </div>
-          <button
-            type="button"
-            onClick={swap}
-            aria-label="Swap pickup and drop-off stops"
-            className="absolute top-1/2 right-5 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-white text-navy shadow-sm transition hover:border-orange hover:text-orange md:right-auto md:left-1/2 md:-translate-x-1/2 xl:static xl:mx-[-20px] xl:shrink-0 xl:translate-x-0 xl:translate-y-0"
-          >
-            <motion.span animate={{ rotate: spin }} transition={{ type: "spring", stiffness: 260, damping: 20 }} className="grid">
-              <ArrowUpDown className="size-[18px] xl:rotate-90" />
-            </motion.span>
-          </button>
-          <div className={`${cell} md:border-l md:border-line xl:min-w-0 xl:flex-1 xl:border-l-0 xl:pl-8`}>
-            <Listbox label="To stop" value={to} onChange={(v) => { setTo(v); setError(""); }} options={toOptions} icon={<MapPin className="size-5" />} className="h-12 xl:h-[60px]" emptyText="No direct buses from this stop" />
-          </div>
-        </div>
-        <div className={`${cell} xl:w-[200px] xl:shrink-0 ${divider}`}>
-          <label htmlFor={dateId} className="flex h-12 cursor-pointer items-center gap-3 xl:h-[60px]" onClick={openPicker}>
-            <CalendarDays className="size-5 shrink-0 text-orange" />
-            <span>
-              <span className="block text-xs font-medium text-muted">Departure</span>
-              <span className="block text-[15px] font-bold text-navy">{formatDate(date)}</span>
-            </span>
-          </label>
-          <input
-            ref={dateInput}
-            id={dateId}
-            type="date"
-            required
-            value={date}
-            min={todayISO()}
-            max={todayISO(60)}
-            onChange={(e) => e.target.value && setDate(e.target.value)}
-            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
-            aria-label={`Departure date, ${formatDate(date, { weekday: "long", day: "numeric", month: "long" })}`}
-          />
-        </div>
-        <div className={`${cell} xl:w-[180px] xl:shrink-0 ${divider}`}>
-          <Listbox
-            label="Passengers"
-            value={pax}
-            onChange={setPax}
-            options={[1, 2, 3, 4, 5, 6].map((n) => ({ value: n, label: `${n} Adult${n > 1 ? "s" : ""}` }))}
-            icon={<Users className="size-5" />}
-            className="h-12 xl:h-[60px]"
-            align="right"
-          />
-        </div>
-        <div className="p-3 md:col-span-2 xl:p-0 xl:pl-2">
-          <button
-            type="submit"
-            className="flex h-14 w-full items-center justify-center gap-2.5 rounded-[18px] bg-orange px-8 text-base font-semibold text-white shadow-[0_10px_24px_-10px_rgb(241_90_36/0.9)] transition hover:bg-orange-600 active:scale-[0.99] xl:h-[72px] xl:w-auto xl:min-w-[200px]"
-          >
-            <Search className="size-5" />
-            Search buses
-          </button>
+        <div role="radiogroup" aria-label="Trip type" className="flex shrink-0">
+          {tripTab("oneway", "One way")}
+          {tripTab("return", "Round trip")}
         </div>
       </div>
-      {error && (
-        <p role="alert" className="px-5 pb-4 text-sm font-medium text-orange-600">
-          {error}
-        </p>
-      )}
+
+      {/* Find a bus bar */}
+      <div
+        className={`rounded-[17px] rounded-tl-none bg-white p-[17px] ${compact ? "border border-line" : "shadow-[0_9px_16px_rgb(18_38_88/0.1)]"}`}
+      >
+        <div className="grid grid-cols-1 gap-y-1 md:grid-cols-2 xl:flex xl:items-center">
+          {/* From / To with the swap button on their shared border */}
+          <div className="relative grid grid-cols-1 border-b border-[#dee3ea] pb-1 md:col-span-2 md:grid-cols-[274fr_294fr] md:pb-2 xl:flex-[568_0_0] xl:border-b-0 xl:pb-0">
+            <div className={`${field} border-b border-[#dee3ea] pr-14 md:border-r md:border-b-0 md:pr-[23px]`}>
+              <Listbox label="From stop" value={from} onChange={changeFrom} options={fromOptions} icon={<Icon name="icon-pin" />} className="h-[41px]" />
+            </div>
+            <div className={`${field} md:pl-[43px]`}>
+              <Listbox label="To stop" value={to} onChange={(v) => { setTo(v); setError(""); }} options={toOptions} icon={<Icon name="icon-pin" />} className="h-[41px]" emptyText="No direct buses from this stop" />
+            </div>
+            <button
+              type="button"
+              onClick={swap}
+              aria-label="Swap pickup and drop-off stops"
+              className="absolute top-1/2 right-3 z-10 grid size-[37px] -translate-y-1/2 place-items-center rounded-full border border-[#dfe3ec] bg-white transition hover:border-orange md:right-auto md:left-[calc(274/568*100%)] md:-translate-x-1/2"
+            >
+              <motion.span animate={{ rotate: spin }} transition={{ type: "spring", stiffness: 260, damping: 20 }} className="grid">
+                <span className="grid rotate-90 md:rotate-0">
+                  <Icon name="icon-swap" />
+                </span>
+              </motion.span>
+            </button>
+          </div>
+          <div className={`${field} border-b border-[#dee3ea] md:border-r md:border-b-0 xl:flex-[209_0_0] xl:border-l`}>
+            <label htmlFor={dateId} className="flex h-[41px] cursor-pointer items-center gap-[13px]" onClick={openPicker}>
+              <Icon name="icon-calendar" />
+              <span>
+                <span className="block text-[13px] leading-4 tracking-[-0.006em] text-metro">Departure</span>
+                <span className="mt-1.5 block text-[16.5px] leading-5 font-bold tracking-[-0.023em] text-navy">{formatDate(date)}</span>
+              </span>
+            </label>
+            <input
+              ref={dateInput}
+              id={dateId}
+              type="date"
+              required
+              value={date}
+              min={todayISO()}
+              max={todayISO(60)}
+              onChange={(e) => e.target.value && setDate(e.target.value)}
+              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+              aria-label={`Departure date, ${formatDate(date, { weekday: "long", day: "numeric", month: "long" })}`}
+            />
+          </div>
+          <div className={`${field} xl:flex-[208_0_0]`}>
+            <Listbox
+              label="Passengers"
+              value={pax}
+              onChange={setPax}
+              options={[1, 2, 3, 4, 5, 6].map((n) => ({ value: n, label: `${n} Adult${n > 1 ? "s" : ""}` }))}
+              icon={<Icon name="icon-user" />}
+              className="h-[41px]"
+              align="right"
+            />
+          </div>
+          <div className="pt-2 md:col-span-2 xl:pt-0">
+            <button
+              type="submit"
+              className="flex h-[70px] w-full items-center justify-center gap-[10px] rounded-full bg-orange px-6 text-[16px] font-semibold tracking-[-0.02em] text-white transition hover:bg-orange-600 active:scale-[0.99] xl:w-[217px]"
+            >
+              <Icon name="icon-search" />
+              Find Bus
+            </button>
+          </div>
+        </div>
+        {error && (
+          <p role="alert" className="px-[23px] pt-3 text-sm font-medium text-orange-600">
+            {error}
+          </p>
+        )}
+      </div>
     </form>
   );
 }

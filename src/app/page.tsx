@@ -1,5 +1,4 @@
 import { Hero } from "@/components/home/Hero";
-import { BookingWidget } from "@/components/booking/BookingWidget";
 import { PopularRoutes } from "@/components/home/PopularRoutes";
 import { DownloadBanner } from "@/components/home/DownloadBanner";
 import { TrackSection } from "@/components/home/TrackSection";
@@ -13,9 +12,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <div id="book" className="container-x relative z-10 -mt-12 sm:-mt-14">
-        <BookingWidget />
-      </div>
       <PopularRoutes />
       <DownloadBanner />
       <TrackSection />
