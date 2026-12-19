@@ -111,7 +111,7 @@ export const articles: Article[] = [
       { text: "Weekends are for family, the beach and the big markets, not for counting fares. The two-day deal covers unlimited rides in one service area from the first bus on Saturday to the last bus on Sunday." },
       { heading: "How it works", text: "Choose your area and buy the deal in the app. You get one QR code for both days. Show it at the door every time you board. There's no need to book each ride." },
       { heading: "Where it takes you", text: "In Tema, go from Community 1 Market to Sakumono beach and back. In Accra, ride from Circle to Accra Central for the weekend crowds. In Kasoa, head to Akweley and Nyanyano for Sunday visits." },
-      { heading: "Coming soon", text: "The two-day deal launches with the weekly pass. Prices will be announced before launch. Tap Notify me in the weekly pass section to hear first." },
+      { heading: "Coming soon", text: "The two-day deal is coming soon. Prices will be announced before launch." },
     ],
   },
   {
@@ -141,7 +141,6 @@ export const articles: Article[] = [
       { text: "Peak hours on weekdays run from 6:30 to 9:00 in the morning and 4:30 to 7:00 in the evening. Seats sell faster then, so book the night before." },
       { heading: "Book the same bus every day", text: "Pick a departure you can make comfortably and stick to it. Regular riders get to know the driver and the stop, and so does your morning." },
       { heading: "Check the bus before you leave", text: "Track your bus from My Trips. Leave the house when the ETA matches your walk to the stop." },
-      { heading: "Coming soon: weekly passes", text: "One pass will cover a whole week of rides on your regular route. Tap Notify me on the home page to hear first." },
     ],
   },
   {

@@ -51,7 +51,7 @@ export function Footer() {
         <div>
           <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-white/45">Services</h2>
           <ul className={col}>
-            <li><Link className={link} href="/#deals">Weekly bus pass</Link></li>
+            <li><Link className={link} href="/tips/two-day-weekend-deal/">Weekend deal</Link></li>
             <li><Link className={link} href="/#tickets">Digital tickets</Link></li>
             <li><Link className={link} href="/#services">How MMT Go works</Link></li>
             <li><Link className={link} href="/#stories">Travel tips</Link></li>

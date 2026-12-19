@@ -11,7 +11,7 @@ Riders can choose a service area, pick two stops on the same line, compare depar
 - **My Trips.** Upcoming, past and cancelled trips. You can view and download tickets, track the bus or cancel.
 - **Interactive tracking map.** Built with Leaflet on a schematic design space and drawn from the MMT Go route diagrams. It supports pan, scroll and pinch zoom, clickable stops, a moving bus that follows the real line geometry, a live ETA with stops left and the next stop, and full screen. A booking is tracked on its own line.
 - **Digital tickets.** Scan with the camera or upload a QR image (jsQR). Tickets are checked against bookings on the device. There's a working sample ticket and PNG ticket downloads.
-- **Homepage.** Hero (bus window with Tema Community 1 passing by), popular routes carousel, app download banner with a live phone map, tracking map, weekly pass sign-up, scanner, how it works, travel tips (with article pages) and FAQ.
+- **Homepage.** Hero (passenger view of Tema Community 1 Market), popular routes carousel, app download banner with a live phone map, tracking map, ticket scanner, how it works, travel tips (bento grid plus article pages) and FAQ.
 
 ## Tech
 

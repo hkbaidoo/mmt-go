@@ -11,7 +11,7 @@ import { isUpcoming, useBookings } from "@/lib/bookings";
 export const navLinks = [
   { href: "/#book", id: "book", label: "Book" },
   { href: "/#track", id: "track", label: "Track Bus" },
-  { href: "/#deals", id: "deals", label: "Deals" },
+  { href: "/tips/two-day-weekend-deal/", id: "deals", label: "Deals" },
   { href: "/#services", id: "services", label: "Services" },
   { href: "/#contact", id: "contact", label: "Contact" },
 ];
