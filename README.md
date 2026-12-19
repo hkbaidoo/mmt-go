@@ -40,6 +40,10 @@ The static site is written to `out/`. To serve it from a sub-path (for example G
 NEXT_PUBLIC_BASE_PATH=/mmt-go npm run build
 ```
 
+### Deployment (Vercel)
+
+Import the GitHub repository at https://vercel.com/new and keep the defaults (framework: Next.js). Every push to `main` deploys automatically. `vercel.json` turns off builds for the `gh-pages` branch. No environment variables are needed: without `NEXT_PUBLIC_BASE_PATH` the site is served from the domain root.
+
 ### Deployment (GitHub Pages)
 
 ```bash
