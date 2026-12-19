@@ -52,9 +52,9 @@ function TipCard({ a, large }: { a: Article; large?: boolean }) {
 export function Stories() {
   const [big, ...rest] = FEATURED.map((slug) => articles.find((a) => a.slug === slug)!);
   return (
-    <section id="stories" aria-labelledby="stories-title" className="container-x py-16 sm:py-24">
+    <section id="stories" aria-labelledby="stories-title" className="container-x">
       <Reveal className="flex items-center justify-between gap-4">
-        <h2 id="stories-title" className="text-[30px] leading-tight font-semibold tracking-[-0.014em] sm:text-[36px]">
+        <h2 id="stories-title" className="text-[28px] leading-tight font-semibold tracking-[-0.014em] text-ink sm:text-[36px]">
           Travel Tips
         </h2>
         <Link href="/tips/" className="group inline-flex items-center gap-2.5 pr-1.5 text-[15px] font-semibold tracking-[-0.014em] text-[#6f6f6f] hover:text-navy sm:text-[17px]">

@@ -160,29 +160,26 @@ export const articles: Article[] = [
   },
 ];
 
+/** Help centre questions from Figma (9:317). */
 export const faqs = [
   {
-    q: "How do I book a ride?",
-    a: "Choose your area, your pickup and drop-off stops, the date and the number of riders, then tap Search buses. Pick a departure, add passenger details and confirm. Your QR ticket appears straight away.",
+    q: "Can I travel with this ticket?",
+    a: "This is a demo. The routes, times and prices are examples. No payment is taken and no seat is reserved.",
   },
   {
-    q: "Which areas does MMT Go serve?",
-    a: "Tema, Accra, Madina, Adenta, Legon and Kasoa, with more of Greater Accra coming soon. Each area only shows stops that its buses actually connect.",
+    q: "Where can I find my booking?",
+    a: "Open My Trips in the same browser on the same device. Clearing browser data removes saved bookings.",
   },
   {
-    q: "How do I pay?",
-    a: "MTN Mobile Money, Telecel Cash, AT Money or a bank card. In this prototype payments are simulated: no money is taken and no payment details are collected.",
+    q: "What does the QR code contain?",
+    a: "It holds the reference, itinerary, departure time and passenger count. Your name stays in this browser. A downloaded code is a snapshot and cannot verify whether a booking is still active.",
   },
   {
-    q: "Do I need data to use my ticket?",
-    a: "No. Download your QR ticket or keep it in My Trips; the code works offline at the door.",
+    q: "What if my camera won\u2019t open?",
+    a: "In My Trips, choose Upload QR image and select a saved MMT Go QR code or a clear screenshot. Images are processed on your device.",
   },
   {
-    q: "Can I cancel a booking?",
-    a: "Yes. Open My Trips, choose the booking and tap Cancel. Cancelled tickets can no longer be scanned.",
-  },
-  {
-    q: "How accurate is bus tracking?",
-    a: "Tracking shows where your bus is along its route and estimates arrival from its speed. This prototype uses simulated GPS; live tracking will use the buses' on-board units.",
+    q: "How do I change my departure?",
+    a: "Open My Trips, cancel the original demo reservation and search for a new time.",
   },
 ];

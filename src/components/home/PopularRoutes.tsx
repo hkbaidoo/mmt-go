@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { popularRoutes } from "@/data/content";
@@ -69,15 +68,16 @@ export function PopularRoutes() {
   }, [paused, inView, reduce, index, goTo]);
 
   return (
-    <section id="routes" aria-labelledby="routes-title" className="py-16 sm:py-24">
+    <section id="routes" aria-labelledby="routes-title" className="pt-14 pb-16 sm:pt-[71px] sm:pb-[119px]">
       <div className="container-x">
-        <Reveal className="mb-8 flex items-end justify-between gap-4">
-          <h2 id="routes-title" className="text-[30px] leading-tight font-bold sm:text-[40px]">
+        <Reveal className="mb-6 flex items-center justify-between gap-4 sm:mb-[28px]">
+          <h2 id="routes-title" className="text-[26px] leading-tight font-semibold tracking-[-0.02em] text-metro sm:text-[32px]">
             Popular routes
           </h2>
-          <Link href="/routes/" className="group inline-flex items-center gap-1.5 pb-1.5 text-[15px] font-semibold text-navy hover:text-orange">
+          <Link href="/routes/" className="group inline-flex items-center gap-2.5 pr-1.5 text-[15px] font-semibold tracking-[-0.014em] text-[#7f7f7f] hover:text-navy sm:text-[17px]">
             View all routes
-            <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset("/figma/chevron-small-grey.svg")} alt="" width={5.83} height={11.67} className="transition group-hover:translate-x-0.5" />
           </Link>
         </Reveal>
       </div>
@@ -94,7 +94,7 @@ export function PopularRoutes() {
           role="region"
           aria-roledescription="carousel"
           aria-label="Popular routes"
-          className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 md:-mx-8 md:scroll-px-8 md:px-8 lg:mx-0 lg:scroll-px-0 lg:gap-6 lg:px-0"
+          className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 md:-mx-8 md:scroll-px-8 md:px-8 lg:mx-0 lg:scroll-px-0 lg:gap-6 lg:px-0 lg:pt-[40px]"
         >
           {popularRoutes.map((p, i) => {
             const r = routeById(p.routeId)!;
@@ -104,7 +104,7 @@ export function PopularRoutes() {
                 key={p.routeId + p.from}
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${popularRoutes.length}: ${p.from} to ${p.to}`}
-                className="group relative isolate flex aspect-[340/480] w-[78%] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-[24px] bg-navy-900 p-6 text-white sm:w-[46%] lg:w-[calc((100%-72px)/3.6)]"
+                className="group relative isolate flex aspect-[340/480] w-[78%] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-[20px] bg-black px-6 pt-6 pb-7 text-white sm:w-[46%] lg:w-[340px]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -117,13 +117,13 @@ export function PopularRoutes() {
                 <span className="absolute top-5 left-5 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-navy">
                   {p.label} · MMT {r.id}
                 </span>
-                <p className="text-lg font-bold">{cedis(fareFor(r, p.from, p.to))} per rider</p>
-                <p className="mt-0.5 text-[15px] text-white/85">
+                <p className="text-[16px] font-semibold text-[#f0f0f0]">{cedis(fareFor(r, p.from, p.to))} per rider</p>
+                <p className="text-[21px] leading-tight font-semibold tracking-[-0.02em] sm:text-[22px]">
                   {p.from} → {p.to}
                 </p>
                 <Link
                   href={href}
-                  className="mt-5 inline-flex h-11 w-fit items-center rounded-full border border-white/80 px-5 text-[15px] font-semibold transition hover:bg-white hover:text-navy"
+                  className="mt-4 inline-flex w-fit items-center rounded-full border-[1.5px] border-white px-[22px] py-3 text-[16px] font-medium transition hover:bg-white hover:text-navy"
                 >
                   Book Ride
                 </Link>

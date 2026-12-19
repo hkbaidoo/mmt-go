@@ -90,7 +90,9 @@ export async function downloadTicket(t: TicketPayload, extra?: { total?: number;
   ctx.fillStyle = "#FFFFFF";
   ctx.fill();
 
-  const font = (w: number, s: number) => `${w} ${s}px Inter, system-ui, sans-serif`;
+  // next/font gives Montserrat a generated family name, so reuse the page's font stack.
+  const family = getComputedStyle(document.body).fontFamily || "system-ui, sans-serif";
+  const font = (w: number, s: number) => `${w} ${s}px ${family}`;
   try {
     const logo = await loadImage(asset("/brand/logo.png"));
     const lw = 170;

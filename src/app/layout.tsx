@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import { Providers } from "@/components/layout/Providers";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -7,7 +7,7 @@ import { asset } from "@/lib/asset";
 import "leaflet/dist/leaflet.css";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "MMT Go · Book and track city buses in Greater Accra", template: "%s · MMT Go" },
@@ -20,7 +20,7 @@ export const viewport: Viewport = { themeColor: "#1E234C" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GH" className={`${inter.variable} antialiased`}>
+    <html lang="en-GH" className={`${montserrat.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col font-sans">
         <Providers>
           <a

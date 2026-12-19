@@ -23,11 +23,13 @@ export interface TrackingMapProps {
   className?: string;
   /** Start in an expanded layout (modal use). */
   fill?: boolean;
+  /** Receives a function that toggles full screen, for controls outside the map. */
+  fullscreenRef?: React.RefObject<(() => void) | null>;
 }
 
 const toLatLng = ([x, y]: Point): [number, number] => [MAP_HEIGHT - y, x];
 
-export function TrackingMap({ network, routeId, stop, onSelect, demoEtaMinutes, caption, className = "", fill }: TrackingMapProps) {
+export function TrackingMap({ network, routeId, stop, onSelect, demoEtaMinutes, caption, className = "", fill, fullscreenRef }: TrackingMapProps) {
   const wrap = useRef<HTMLDivElement>(null);
   const el = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
@@ -300,6 +302,14 @@ export function TrackingMap({ network, routeId, stop, onSelect, demoEtaMinutes, 
     }
     setFullscreen("css");
   };
+
+  useEffect(() => {
+    if (!fullscreenRef) return;
+    fullscreenRef.current = () => void toggleFullscreen();
+    return () => {
+      fullscreenRef.current = null;
+    };
+  });
 
   const etaText = useMemo(() => {
     if (!arrival) return "Locating your bus…";

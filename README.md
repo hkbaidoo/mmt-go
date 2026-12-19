@@ -11,11 +11,11 @@ Riders can choose a service area, pick two stops on the same line, compare depar
 - **My Trips.** Upcoming, past and cancelled trips. You can view and download tickets, track the bus or cancel.
 - **Interactive tracking map.** Built with Leaflet on a schematic design space and drawn from the MMT Go route diagrams. It supports pan, scroll and pinch zoom, clickable stops, a moving bus that follows the real line geometry, a live ETA with stops left and the next stop, and full screen. A booking is tracked on its own line.
 - **Digital tickets.** Scan with the camera or upload a QR image (jsQR). Tickets are checked against bookings on the device. There's a working sample ticket and PNG ticket downloads.
-- **Homepage.** Hero (passenger view of Tema Community 1 Market), popular routes carousel, app download banner with a live phone map, tracking map, ticket scanner, how it works, travel tips (bento grid plus article pages) and FAQ.
+- **Homepage** (follows Figma page 5:475). Dropdown header, hero slideshow with the booking tabs and bar, popular routes carousel, a grey band holding the app banner (live phone map), tracking map and Travel Tips bento grid, How MMT Go works with the bus photo, FAQ and a dark footer. The ticket scanner lives at /scan/ and in My Trips.
 
 ## Tech
 
-Next.js 16 (App Router, static export) · TypeScript · Tailwind CSS v4 · Motion · Lucide · Leaflet · qrcode · jsQR
+Next.js 16 (App Router, static export) · Montserrat · TypeScript · Tailwind CSS v4 · Motion · Lucide · Leaflet · qrcode · jsQR
 
 ## Getting started
 

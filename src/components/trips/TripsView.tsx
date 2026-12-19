@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Bus, CalendarDays, MapPin, QrCode, Ticket, XCircle } from "lucide-react";
+import { Bus, CalendarDays, ImageUp, MapPin, QrCode, ScanLine, Ticket, XCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Dialog } from "@/components/ui/Dialog";
 import { buttonClass } from "@/components/ui/Button";
@@ -10,6 +10,7 @@ import { cancelBooking, departureDate, isUpcoming, useBookings, type Booking } f
 import { cedis, formatDate } from "@/lib/journey";
 import { routeById } from "@/lib/routes";
 import { TicketDialog } from "./TicketDialog";
+import { Scanner } from "@/components/tickets/Scanner";
 
 type Tab = "upcoming" | "past" | "cancelled";
 
@@ -19,6 +20,7 @@ export function TripsView() {
   const [tab, setTab] = useState<Tab>("upcoming");
   const [ticket, setTicket] = useState<Booking | null>(null);
   const [cancelling, setCancelling] = useState<Booking | null>(null);
+  const [scan, setScan] = useState<"camera" | "upload" | null>(null);
   const [mounted, setMounted] = useState(false);
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setMounted(true), []);
@@ -37,7 +39,17 @@ export function TripsView() {
           <h1 className="text-[34px] font-bold sm:text-[46px]">My Trips</h1>
           <p className="mt-2 text-metro">Tickets are saved on this device. Open one to show your QR code or track your bus.</p>
         </div>
-        <Link href="/#book" className={buttonClass("primary")}>Book a ride</Link>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className={buttonClass("outline")} onClick={() => setScan("camera")}>
+            <ScanLine className="size-4" />
+            Scan QR
+          </button>
+          <button type="button" className={buttonClass("outline")} onClick={() => setScan("upload")}>
+            <ImageUp className="size-4" />
+            Upload QR image
+          </button>
+          <Link href="/#book" className={buttonClass("primary")}>Book a ride</Link>
+        </div>
       </div>
 
       <div className="mt-8 flex gap-1 rounded-full bg-surface p-1 sm:w-fit" role="tablist" aria-label="Trips">
@@ -124,6 +136,9 @@ export function TripsView() {
       </div>
 
       <TicketDialog booking={ticket} onClose={() => setTicket(null)} />
+      <Dialog open={scan !== null} onClose={() => setScan(null)} title="Check a ticket" size="sm">
+        {scan && <Scanner mode={scan} onClose={() => setScan(null)} />}
+      </Dialog>
       <Dialog open={!!cancelling} onClose={() => setCancelling(null)} title="Cancel this trip?" size="sm">
         {cancelling && (
           <div>

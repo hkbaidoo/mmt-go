@@ -1,29 +1,29 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { Minus, Plus } from "lucide-react";
 import { useId, useState } from "react";
 import { faqs } from "@/data/content";
 import { Reveal } from "@/components/ui/Reveal";
 
+/** Figma "Help centre" (9:310): 472 / 708 two-column layout. */
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   const id = useId();
   return (
-    <section id="faq" aria-labelledby="faq-title" className="container-x py-16 sm:py-24">
-      <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+    <section id="faq" aria-labelledby="faq-title" className="container-x pt-10 pb-16 sm:pt-[78px] sm:pb-[78px]">
+      <div className="grid gap-8 lg:grid-cols-[472fr_708fr] lg:gap-[57.6px]">
         <Reveal>
-          <p className="text-sm font-semibold tracking-[0.12em] text-orange uppercase">Help Centre</p>
-          <h2 id="faq-title" className="mt-3 max-w-sm text-[34px] leading-[1.05] font-bold sm:text-[46px]">
+          <p className="text-[12px] font-bold tracking-[0.167em] text-[#cd4111] uppercase">Help centre</p>
+          <h2 id="faq-title" className="pt-[14px] text-[28px] leading-tight font-bold tracking-[-0.03em] text-ink sm:text-[36px]">
             Frequently asked questions
           </h2>
         </Reveal>
         <Reveal>
-          <ul className="border-t border-line">
+          <ul>
             {faqs.map((f, i) => {
               const isOpen = open === i;
               return (
-                <li key={f.q} className="border-b border-line">
+                <li key={f.q} className="border-b border-[#dae0eb]">
                   <h3>
                     <button
                       type="button"
@@ -31,11 +31,11 @@ export function Faq() {
                       aria-expanded={isOpen}
                       aria-controls={`${id}-a${i}`}
                       onClick={() => setOpen(isOpen ? null : i)}
-                      className="flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-semibold tracking-[-0.01em] hover:text-orange sm:text-xl"
+                      className="flex w-full items-center justify-between gap-6 py-5 text-left text-[16px] leading-[18px] font-semibold tracking-[-0.02em] text-ink hover:text-orange"
                     >
                       {f.q}
-                      <span className="grid size-9 shrink-0 place-items-center rounded-full text-orange">
-                        {isOpen ? <Minus className="size-5" /> : <Plus className="size-5" />}
+                      <span aria-hidden className={`w-[10px] shrink-0 text-center text-[16px] font-semibold ${isOpen ? "text-[#141b34]" : "text-orange"}`}>
+                        {isOpen ? "–" : "+"}
                       </span>
                     </button>
                   </h3>
@@ -51,7 +51,7 @@ export function Faq() {
                         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
-                        <p className="max-w-[620px] pb-7 text-[16px] leading-relaxed text-metro">{f.a}</p>
+                        <p className="pb-4 text-[16px] leading-[24.8px] tracking-[-0.02em] text-slate">{f.a}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>

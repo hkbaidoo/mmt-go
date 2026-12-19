@@ -11,18 +11,18 @@ export function DownloadBanner() {
   const [open, setOpen] = useState(false);
   const [sel, setSel] = useState({ stop: "Adenta Barrier", routeId: "M1" });
   return (
-    <section id="download" aria-labelledby="download-title" className="container-x py-10 sm:py-16">
+    <section id="download" aria-labelledby="download-title" className="container-x">
       <Reveal>
         <div
           className="relative isolate overflow-hidden rounded-[28px] text-white"
-          style={{ background: "linear-gradient(100deg, #16204a 0%, #101634 30%, #0d0f1d 58%, #141414 100%)" }}
+          style={{ background: "linear-gradient(239.7deg, #121212 50.26%, #112457 118.64%)" }}
         >
           <div className="grid items-center lg:min-h-[493px] lg:grid-cols-[1.05fr_1fr]">
             <div className="relative z-10 px-7 pt-12 pb-10 sm:px-12 sm:pt-16 lg:py-20 lg:pl-[104px]">
-              <h2 id="download-title" className="max-w-[420px] text-[40px] leading-[1.05] font-medium tracking-[-0.04em] sm:text-[52px]">
+              <h2 id="download-title" className="max-w-[400px] text-[38px] leading-[1.03] font-medium tracking-[-0.03em] sm:text-[clamp(40px,4.07vw,58.6px)]">
                 Download the app for free
               </h2>
-              <p className="mt-5 text-lg text-white/85 sm:text-[22px]">Plan and track your trip on the Go</p>
+              <p className="mt-5 text-lg leading-[1.25] tracking-[-0.011em] text-white sm:text-[clamp(19px,1.78vw,25.6px)]">Plan and track your trip on the Go</p>
               <div className="mt-9">
                 <StoreBadges />
               </div>
