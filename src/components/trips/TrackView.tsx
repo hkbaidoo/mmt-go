@@ -44,7 +44,6 @@ export function TrackView() {
               {booking.ref} · {booking.from} → {booking.to} · {formatDate(booking.date)} at {booking.departAt}
             </p>
           </div>
-          <span className="text-[13px] font-medium text-muted">Simulated tracking</span>
         </div>
         {!live && (
           <p className="mb-4 rounded-2xl bg-peach px-4 py-3 text-sm">
@@ -74,7 +73,6 @@ export function TrackView() {
             {ref ? "We couldn't find that booking on this device. " : ""}Choose a network, then tap your stop on the map.
           </p>
         </div>
-        <span className="text-[13px] font-medium text-muted">Simulated tracking</span>
       </div>
       <div className="mb-4 flex gap-2 overflow-x-auto no-scrollbar" role="group" aria-label="Network">
         {order.map((n) => (

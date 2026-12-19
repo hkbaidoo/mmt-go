@@ -143,8 +143,6 @@ export function Footer() {
         <div className="mt-14 flex flex-col gap-4 border-t border-white/12 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-2 text-small sm:flex-row sm:items-center sm:gap-4">
             <p>© {year} MMT Go. All rights reserved.</p>
-            <span className="hidden h-4 w-px bg-white/16 sm:block" aria-hidden />
-            <p className="text-white/70">Prototype: simulated payments and tracking.</p>
           </div>
           <div className="flex gap-2">
             {social.map((s) => (

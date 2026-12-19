@@ -149,7 +149,7 @@ export async function downloadTicket(t: TicketPayload, extra?: { total?: number;
   ctx.font = font(500, 15);
   ctx.textAlign = "center";
   ctx.fillText("Show this code to the driver when you board.", W / 2, y + q + 80);
-  ctx.fillText("Demo ticket · MMT Go prototype · not valid for travel", W / 2, y + q + 104);
+  ctx.fillText("Not valid for travel", W / 2, y + q + 104);
 
   const a = document.createElement("a");
   a.download = `MMT-Go-${t.ref}.png`;

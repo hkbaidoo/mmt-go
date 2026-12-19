@@ -50,7 +50,7 @@ export function TrackSection() {
         <div className="flex items-center gap-4">
           <span className="hidden items-center gap-2 text-caption font-medium text-muted sm:flex" aria-live="polite">
             <i className="size-2.5 rounded-full" style={{ background: networks[network].color }} aria-hidden />
-            {networks[network].name} lines · Simulated tracking
+            {networks[network].name} lines
           </span>
           <button
             type="button"
@@ -79,7 +79,7 @@ export function TrackSection() {
           <div className="h-full w-full rounded-[26px] bg-map" />
         )}
       </div>
-      <p className="mt-3 text-caption text-muted sm:hidden">{networks[network].name} lines · Simulated tracking</p>
+      <p className="mt-3 text-caption text-muted sm:hidden">{networks[network].name} lines</p>
     </section>
   );
 }

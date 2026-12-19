@@ -143,7 +143,7 @@ export function TripsView() {
         {cancelling && (
           <div>
             <p className="text-metro">
-              {cancelling.from} → {cancelling.to} on {formatDate(cancelling.date)} at {cancelling.departAt}. Your QR code will stop working. In this demo no refund is processed.
+              {cancelling.from} → {cancelling.to} on {formatDate(cancelling.date)} at {cancelling.departAt}. Your QR code will stop working.
             </p>
             <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <button type="button" className={buttonClass("outline")} onClick={() => setCancelling(null)}>

@@ -632,7 +632,7 @@ function Review({
 
       <p className="mt-6 flex gap-3 rounded-2xl bg-peach p-4 text-sm text-navy">
         <ShieldCheck className="mt-0.5 size-5 shrink-0 text-orange" />
-        This is a simulated payment. No money is taken and no payment details are collected. Your demo ticket is issued as soon as you continue.
+        Your QR ticket is issued as soon as your payment is confirmed. MMT Go never asks for your PIN or card details.
       </p>
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -646,7 +646,7 @@ function Review({
               Confirming with {paymentLabels[payment]}…
             </>
           ) : (
-            <>Pay {cedis(total)} (demo)</>
+            <>Pay {cedis(total)}</>
           )}
         </button>
       </div>
