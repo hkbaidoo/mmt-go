@@ -174,7 +174,7 @@ function ResultView({ result, onAgain, onClose }: { result: ScanResult; onAgain:
     <div role="status">
       <div className={`flex items-center gap-3 rounded-2xl p-4 ${ok ? "bg-[#e9f8ef] text-[#125535]" : "bg-peach text-navy"}`}>
         {ok ? <CheckCircle2 className="size-6 text-adenta" /> : <XCircle className="size-6 text-orange" />}
-        <p className="text-lg font-bold">
+        <p className="text-h4 font-bold">
           {messages[result.status]}
           {result.status === "valid" && result.sample ? " (sample)" : ""}
         </p>

@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Travel tips" };
 export default function TipsIndex() {
   return (
     <div className="container-x py-10 sm:py-16">
-      <h1 className="text-[34px] font-semibold tracking-[-0.02em] sm:text-[46px]">Travel tips</h1>
+      <h1 className="text-h1 font-semibold">Travel tips</h1>
       <p className="mt-2 max-w-xl text-metro">Guides, deals and local know-how for riding MMT Go around Greater Accra.</p>
       <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {articles.map((a) => (
@@ -18,10 +18,10 @@ export default function TipsIndex() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={asset(a.image)} alt={a.imageAlt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
               </div>
-              <p className="mt-4 text-[13px] font-bold tracking-[0.14em] text-orange uppercase">
+              <p className="mt-4 text-eyebrow font-bold text-orange uppercase">
                 {a.tag} · {a.readMinutes} min read
               </p>
-              <h2 className="mt-1.5 text-xl font-semibold tracking-[-0.02em] group-hover:text-orange">{a.title}</h2>
+              <h2 className="mt-1.5 text-h4 font-semibold group-hover:text-orange">{a.title}</h2>
               <p className="mt-2 text-[15px] leading-relaxed text-metro">{a.summary}</p>
             </Link>
           </li>

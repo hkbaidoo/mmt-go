@@ -14,8 +14,38 @@ const slides = [
     className:
       "object-[64%_50%] sm:object-[45%_50%] xl:inset-auto xl:top-1/2 xl:left-[-21.66%] xl:aspect-[3/1] xl:h-auto xl:w-[150.25%] xl:max-w-none xl:-translate-y-1/2",
   },
-  { src: "/stories/bus-coast.jpg", alt: "An MMT Go bus on the coastal road at sunrise", className: "object-[78%_50%] sm:object-[70%_50%]" },
-  { src: "/hero/community-1-market.jpg", alt: "Shoppers outside Tema Community 1 Market", className: "object-[60%_50%]" },
+  {
+    src: "/stories/bus-coast.jpg",
+    alt: "An MMT Go bus on the coastal road at sunrise",
+    className: "object-[78%_50%] sm:object-[70%_50%]",
+  },
+  {
+    src: "/hero/rider-buying-ticket.jpg",
+    alt: "A smiling commuter buys an MMT Go ticket on his phone at an Accra bus stop",
+    className: "object-[74%_50%] sm:object-[70%_40%]",
+  },
+];
+
+/** Copy for each slide; the first matches the Figma hero. */
+const copy = [
+  {
+    title: "Get Around With Ease",
+    text: "Find your stop, book your ride and track your bus with MMT Go.",
+    cta: "Plan your ride",
+    target: "book",
+  },
+  {
+    title: "Never Miss Your Bus",
+    text: "See where your bus is right now and exactly when it reaches your stop.",
+    cta: "Track your bus",
+    target: "track",
+  },
+  {
+    title: "Your Ticket, In Your Pocket",
+    text: "Pay with Mobile Money in seconds and board with a QR code. No queue, no cash.",
+    cta: "Book a ride",
+    target: "book",
+  },
 ];
 const SLIDE_MS = 7000;
 
@@ -37,13 +67,18 @@ export function Hero() {
     return () => window.clearTimeout(t);
   }, [index, paused, reduce]);
 
-  const planRide = () => {
+  const planRide = (target = "book") => {
+    if (target !== "book") {
+      document.getElementById(target)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      return;
+    }
     const el = document.getElementById("book");
     el?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
     window.setTimeout(() => el?.querySelector<HTMLElement>("[role=combobox]")?.focus({ preventScroll: true }), reduce ? 0 : 500);
   };
 
   const slide = slides[index];
+  const words = copy[index];
   return (
     <section ref={ref} aria-labelledby="hero-title" className="px-3 sm:px-5 min-[1440px]:px-[19.5px]">
       <div
@@ -83,39 +118,44 @@ export function Hero() {
         />
 
         <div className="relative flex h-full flex-col justify-end px-6 pb-[76px] sm:justify-start sm:px-12 sm:pt-[clamp(110px,11.7vw,169px)] sm:pb-0 lg:px-[94px]">
-          <motion.h1
-            id="hero-title"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
-            className="text-[34px] leading-[1.15] font-semibold tracking-[-0.03em] text-white sm:text-[clamp(38px,3.35vw,48px)] sm:leading-[1.37]"
-          >
-            Get Around With Ease
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
-            className="mt-2 max-w-[449px] text-[19px] leading-[1.3] font-normal tracking-[-0.02em] text-white sm:mt-0 sm:text-[clamp(21px,1.98vw,28px)] sm:leading-[1.2]"
-          >
-            Find your stop, book your ride and track your bus with MMT Go.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
-            className="mt-7 sm:mt-[clamp(36px,4.3vw,62px)]"
-          >
-            <button
-              type="button"
-              onClick={planRide}
-              className="group inline-flex h-[58px] w-[232px] items-center justify-center rounded-full bg-orange px-5 text-[14.5px] font-bold tracking-[0.08em] text-white uppercase transition hover:bg-orange-600 active:scale-[0.98]"
-            >
-              <span className="w-[171px] text-center">Plan your ride</span>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset("/figma/chevron-right.svg")} alt="" width={27.24} height={27.24} className="shrink-0 transition group-hover:translate-x-0.5" />
-            </button>
-          </motion.div>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div key={index} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35 }}>
+              <motion.h1
+                id="hero-title"
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
+                className="text-display font-semibold text-white"
+                aria-live="polite"
+              >
+                {words.title}
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+                className="mt-3 max-w-[420px] text-lead font-normal text-white/90"
+              >
+                {words.text}
+              </motion.p>
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
+                className="mt-7 sm:mt-[clamp(32px,3.6vw,52px)]"
+              >
+                <button
+                  type="button"
+                  onClick={() => planRide(words.target)}
+                  className="group inline-flex h-[58px] min-w-[232px] items-center justify-center gap-2 rounded-full bg-orange pr-3 pl-6 text-small font-bold tracking-[0.08em] text-white uppercase transition hover:bg-orange-600 active:scale-[0.98]"
+                >
+                  <span className="flex-1 text-center">{words.cta}</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={asset("/figma/chevron-right.svg")} alt="" width={27.24} height={27.24} className="shrink-0 transition group-hover:translate-x-0.5" />
+                </button>
+              </motion.div>
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         {/* Pagination (29:447): 8px dots, 16px active pill, 4px gap. */}

@@ -13,7 +13,7 @@ export function HowItWorks() {
   return (
     <section id="services" aria-labelledby="how-title" className="container-x pt-16 pb-12 sm:pt-[137px] sm:pb-[44px]">
       <Reveal>
-        <h2 id="how-title" className="text-[28px] leading-tight font-bold tracking-[-0.03em] text-navy sm:text-[36px]">
+        <h2 id="how-title" className="text-h2 font-semibold text-ink">
           How MMT Go works
         </h2>
       </Reveal>
@@ -22,8 +22,8 @@ export function HowItWorks() {
           <Reveal key={s.title} delay={i * 0.08}>
             <li className="flex h-full list-none flex-col rounded-[12px] bg-[#f7f7f7] p-6 sm:p-[32px]">
               <img src={asset(`/figma/${s.icon}.svg`)} alt="" width={52} height={52} className="mb-[3px]" />
-              <h3 className="pt-4 text-[22px] leading-tight font-bold tracking-[-0.027em] text-ink sm:text-[clamp(21px,1.8vw,25.9px)]">{s.title}</h3>
-              <p className="pt-2.5 pb-[18px] text-[16px] leading-[24.8px] tracking-[-0.02em] text-slate">{s.text}</p>
+              <h3 className="pt-4 text-h4 font-bold text-ink">{s.title}</h3>
+              <p className="pt-2 pb-2 text-body text-slate">{s.text}</p>
             </li>
           </Reveal>
         ))}

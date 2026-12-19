@@ -358,7 +358,7 @@ export function TrackingMap({ network, routeId, stop, onSelect, demoEtaMinutes, 
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: -14, opacity: 0 }}
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="text-[19px] leading-[1.2] font-bold tracking-[-0.03em] text-balance text-navy sm:text-[clamp(18px,1.55vw,22px)]"
+                className="text-h4 font-bold text-balance text-navy"
               >
                 {etaText}
               </motion.p>

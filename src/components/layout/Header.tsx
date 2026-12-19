@@ -104,7 +104,7 @@ function NavMenu({ group, current }: { group: NavGroup; current: boolean }) {
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className={`flex h-[36.5px] items-start gap-1 border-b-[1.5px] text-[17px] font-semibold tracking-[-0.014em] text-[#1d2559] transition-colors hover:text-orange ${
+        className={`flex h-[36.5px] items-start gap-1 border-b-[1.5px] text-body font-semibold text-[#1d2559] transition-colors hover:text-orange ${
           current ? "border-orange" : "border-transparent"
         }`}
       >
@@ -131,8 +131,8 @@ function NavMenu({ group, current }: { group: NavGroup; current: boolean }) {
               {group.items.map((it) => (
                 <li key={it.href + it.label}>
                   <Link href={it.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 transition hover:bg-surface">
-                    <span className="block text-[15px] font-semibold text-navy">{it.label}</span>
-                    <span className="mt-0.5 block text-[13px] text-muted">{it.hint}</span>
+                    <span className="block text-small font-semibold text-navy">{it.label}</span>
+                    <span className="mt-0.5 block text-caption text-muted">{it.hint}</span>
                   </Link>
                 </li>
               ))}
@@ -184,7 +184,7 @@ export function Header() {
         <div className="flex items-center gap-[11px]">
           <Link
             href="/trips/"
-            className="inline-flex h-[47px] items-center gap-[10px] rounded-full bg-[#1d2559] px-[18px] text-[15px] font-semibold tracking-[-0.016em] text-white transition hover:bg-navy-900 sm:px-[21px]"
+            className="inline-flex h-[47px] items-center gap-[10px] rounded-full bg-[#1d2559] px-[18px] text-small font-semibold text-white transition hover:bg-navy-900 sm:px-[21px]"
           >
             <img src={asset("/figma/icon-ticket.svg")} alt="" width={21} height={21} />
             <span>My Trips</span>
@@ -233,7 +233,7 @@ export function Header() {
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setExpanded(isOpen ? null : g.id)}
-                      className="flex w-full items-center justify-between py-4 text-left text-lg font-semibold text-[#1d2559]"
+                      className="flex w-full items-center justify-between py-4 text-left text-h4 font-semibold text-[#1d2559]"
                     >
                       {g.label}
                       <img src={asset("/figma/nav-chevron.svg")} alt="" width={24} height={35} className={`transition-transform ${isOpen ? "rotate-180" : ""}`} />

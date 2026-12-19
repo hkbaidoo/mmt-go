@@ -18,11 +18,11 @@ export function Tickets() {
         <div className="relative grid items-center gap-12 overflow-hidden rounded-[28px] bg-navy px-7 py-12 text-white sm:px-12 lg:grid-cols-[1.1fr_1fr] lg:px-[88px] lg:py-20">
           <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-24 size-[420px] rounded-full border-[60px] border-white/[0.04]" />
           <div className="relative">
-            <p className="text-sm font-semibold tracking-[0.12em] text-[#ffae74] uppercase">Digital tickets</p>
-            <h2 id="tickets-title" className="mt-3 text-[34px] leading-[1.05] font-bold sm:text-[46px]">
+            <p className="text-eyebrow font-bold text-[#ffae74] uppercase">Digital tickets</p>
+            <h2 id="tickets-title" className="mt-3 text-h1 font-semibold">
               Scan your ticket
             </h2>
-            <p className="mt-5 max-w-[460px] text-[17px] leading-relaxed text-white/75">
+            <p className="mt-4 max-w-[460px] text-lead text-white/75">
               Check any MMT Go ticket in seconds. Use your camera or upload a QR image to see the trip, the date and whether it&apos;s still valid. Try it with the sample ticket.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -51,7 +51,7 @@ export function Tickets() {
                 <span>SAMPLE TICKET</span>
                 <span>MMT {sample.routeId}</span>
               </div>
-              <p className="mt-3 text-xl font-bold tracking-tight">
+              <p className="mt-3 text-h4 font-bold">
                 {sample.from} → {sample.to}
               </p>
               <p className="mt-1 text-sm text-metro">

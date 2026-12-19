@@ -39,7 +39,7 @@ export function TrackView() {
         </Link>
         <div className="mt-4 mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-[28px] font-bold sm:text-[40px]">Track your bus</h1>
+            <h1 className="text-h1 font-semibold">Track your bus</h1>
             <p className="mt-1 text-metro">
               {booking.ref} · {booking.from} → {booking.to} · {formatDate(booking.date)} at {booking.departAt}
             </p>
@@ -69,7 +69,7 @@ export function TrackView() {
     <div className="container-x py-8 sm:py-12">
       <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-[28px] font-bold sm:text-[40px]">Track your bus</h1>
+          <h1 className="text-h1 font-semibold">Track your bus</h1>
           <p className="mt-1 text-metro">
             {ref ? "We couldn't find that booking on this device. " : ""}Choose a network, then tap your stop on the map.
           </p>

@@ -36,7 +36,7 @@ export function TripsView() {
     <div className="container-x py-10 sm:py-16">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-[34px] font-bold sm:text-[46px]">My Trips</h1>
+          <h1 className="text-h1 font-semibold">My Trips</h1>
           <p className="mt-2 text-metro">Tickets are saved on this device. Open one to show your QR code or track your bus.</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -74,7 +74,7 @@ export function TripsView() {
         ) : list.length === 0 ? (
           <div className="rounded-[24px] border border-dashed border-line px-6 py-16 text-center">
             <Ticket className="mx-auto size-10 text-orange" strokeWidth={1.6} />
-            <h2 className="mt-4 text-xl font-bold">{tab === "upcoming" ? "No upcoming trips" : tab === "past" ? "No past trips yet" : "No cancelled trips"}</h2>
+            <h2 className="mt-4 text-h4 font-bold">{tab === "upcoming" ? "No upcoming trips" : tab === "past" ? "No past trips yet" : "No cancelled trips"}</h2>
             <p className="mx-auto mt-2 max-w-sm text-metro">
               {tab === "upcoming" ? "Book a ride and your QR ticket will appear here." : "Trips you take or cancel will show up here."}
             </p>
@@ -96,7 +96,7 @@ export function TripsView() {
                         <span className="size-2.5 rounded-full" style={{ background: r?.color }} />
                         MMT {b.routeId} · {b.ref}
                       </p>
-                      <p className="mt-2 text-xl font-bold">
+                      <p className="mt-2 text-h4 font-bold">
                         {b.from} → {b.to}
                       </p>
                     </div>

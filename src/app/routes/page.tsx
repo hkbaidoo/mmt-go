@@ -18,7 +18,7 @@ function RouteCard({ r, area }: { r: Route; area: (typeof areas)[number]["id"] }
         </span>
         <span className="text-sm text-muted">Every {r.headway} min</span>
       </div>
-      <p className="mt-3 text-xl font-bold">
+      <p className="mt-3 text-h4 font-bold">
         {first} → {last}
       </p>
       <ol className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-metro">
@@ -47,7 +47,7 @@ function RouteCard({ r, area }: { r: Route; area: (typeof areas)[number]["id"] }
 export default function RoutesPage() {
   return (
     <div className="container-x py-10 sm:py-16">
-      <h1 className="text-[34px] font-bold sm:text-[46px]">All routes</h1>
+      <h1 className="text-h1 font-semibold">All routes</h1>
       <p className="mt-2 max-w-xl text-metro">
         Every MMT Go line by service area. Fares start at GH₵3 plus GH₵1 for each stop travelled. Buses run 5:30 am to 9:30 pm.
       </p>
@@ -60,7 +60,7 @@ export default function RoutesPage() {
       </nav>
       {areas.map((a) => (
         <section key={a.id} id={a.id} aria-labelledby={`h-${a.id}`} className="mt-14">
-          <h2 id={`h-${a.id}`} className="text-2xl font-bold sm:text-3xl">
+          <h2 id={`h-${a.id}`} className="text-h2 font-semibold">
             {a.name}
           </h2>
           <ul className="mt-5 grid gap-4 md:grid-cols-2">

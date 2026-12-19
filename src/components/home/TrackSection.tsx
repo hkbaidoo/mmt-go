@@ -25,11 +25,11 @@ export function TrackSection() {
   return (
     <section id="track" aria-labelledby="track-title" className="container-x">
       <Reveal className="mb-6 flex items-center justify-between gap-4 sm:mb-[27px]">
-        <h2 id="track-title" className="text-[28px] leading-tight font-semibold tracking-[-0.014em] text-ink sm:text-[36px]">
+        <h2 id="track-title" className="text-h2 font-semibold text-ink">
           Track your bus
         </h2>
         <div className="flex items-center gap-4">
-          <span className="text-xs font-medium text-muted sm:text-[13px]">Simulated tracking</span>
+          <span className="text-caption font-medium text-muted">Simulated tracking</span>
           <button
             type="button"
             onClick={() => expand.current?.()}

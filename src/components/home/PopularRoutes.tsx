@@ -71,10 +71,10 @@ export function PopularRoutes() {
     <section id="routes" aria-labelledby="routes-title" className="pt-14 pb-16 sm:pt-[71px] sm:pb-[119px]">
       <div className="container-x">
         <Reveal className="mb-6 flex items-center justify-between gap-4 sm:mb-[28px]">
-          <h2 id="routes-title" className="text-[26px] leading-tight font-semibold tracking-[-0.02em] text-metro sm:text-[32px]">
+          <h2 id="routes-title" className="text-h2 font-semibold text-metro">
             Popular routes
           </h2>
-          <Link href="/routes/" className="group inline-flex items-center gap-2.5 pr-1.5 text-[15px] font-semibold tracking-[-0.014em] text-[#7f7f7f] hover:text-navy sm:text-[17px]">
+          <Link href="/routes/" className="group inline-flex items-center gap-2.5 pr-1.5 text-small font-semibold text-[#7f7f7f] hover:text-navy">
             View all routes
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={asset("/figma/chevron-small-grey.svg")} alt="" width={5.83} height={11.67} className="transition group-hover:translate-x-0.5" />
@@ -114,16 +114,16 @@ export function PopularRoutes() {
                   className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
                 <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(9_14_27/0.05)_30%,rgb(9_14_27/0.55)_58%,rgb(6_10_20/0.95)_100%)]" aria-hidden />
-                <span className="absolute top-5 left-5 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-navy">
+                <span className="absolute top-5 left-5 rounded-full bg-white/95 px-3 py-1 text-caption font-semibold text-navy">
                   {p.label} · MMT {r.id}
                 </span>
-                <p className="text-[16px] font-semibold text-[#f0f0f0]">{cedis(fareFor(r, p.from, p.to))} per rider</p>
-                <p className="text-[21px] leading-tight font-semibold tracking-[-0.02em] sm:text-[22px]">
+                <p className="text-small font-semibold text-[#f0f0f0]">{cedis(fareFor(r, p.from, p.to))} per rider</p>
+                <p className="text-h4 font-semibold">
                   {p.from} → {p.to}
                 </p>
                 <Link
                   href={href}
-                  className="mt-4 inline-flex w-fit items-center rounded-full border-[1.5px] border-white px-[22px] py-3 text-[16px] font-medium transition hover:bg-white hover:text-navy"
+                  className="mt-4 inline-flex w-fit items-center rounded-full border-[1.5px] border-white px-[22px] py-3 text-small font-semibold transition hover:bg-white hover:text-navy"
                 >
                   Book Ride
                 </Link>

@@ -130,7 +130,7 @@ export function Listbox<T extends string | number>({
             {icon && <span className="grid shrink-0 place-items-center">{icon}</span>}
             <span className="min-w-0 flex-1">
               <span className="block text-[13px] leading-4 tracking-[-0.006em] text-metro">{label}</span>
-              <span className="mt-1.5 block truncate text-[16.5px] leading-5 font-bold tracking-[-0.023em] text-navy">{current?.label ?? "Select"}</span>
+              <span className="mt-1.5 block truncate text-body leading-5 font-bold text-navy">{current?.label ?? "Select"}</span>
             </span>
           </>
         )}

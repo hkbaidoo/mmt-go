@@ -53,7 +53,7 @@ export function BookingFlow() {
   if (!query) {
     return (
       <div className="container-x py-16">
-        <h1 className="text-3xl font-bold sm:text-4xl">Plan your ride</h1>
+        <h1 className="text-h1 font-semibold">Plan your ride</h1>
         <p className="mt-3 max-w-lg text-metro">Choose an area and two stops on the same line to see buses.</p>
         <div className="mt-8">
           <BookingWidget compact />
@@ -259,7 +259,7 @@ function Results({
             {areaById(query.area)?.name}
             {query.trip === "return" && (returnAfter ? " · Return journey" : " · Outbound journey")}
           </p>
-          <h1 className="mt-1 text-[28px] leading-tight font-bold sm:text-[40px]">
+          <h1 className="mt-1 text-h1 font-semibold">
             {query.from} <span className="text-orange">→</span> {query.to}
           </h1>
           <p className="mt-2 text-[15px] text-metro">
@@ -322,7 +322,7 @@ function Results({
         ) : list.length === 0 ? (
           <div className="rounded-[24px] border border-line px-6 py-14 text-center">
             <Bus className="mx-auto size-10 text-orange" strokeWidth={1.6} />
-            <h2 className="mt-4 text-xl font-bold">{returnAfter ? "No return buses left that day" : "No more buses on this day"}</h2>
+            <h2 className="mt-4 text-h4 font-bold">{returnAfter ? "No return buses left that day" : "No more buses on this day"}</h2>
             <p className="mx-auto mt-2 max-w-sm text-metro">
               {returnAfter
                 ? "Choose an earlier outbound bus to leave time for the trip back. Buses run until 9:30 pm."
@@ -361,7 +361,7 @@ function DepartureRow({ d, riders, onSelect }: { d: Departure; riders: number; o
     >
       <div className="flex items-center gap-3 sm:gap-5">
         <div>
-          <p className="text-2xl font-bold tracking-tight">{d.departAt}</p>
+          <p className="text-h3 font-bold">{d.departAt}</p>
           <p className="text-xs text-muted">Depart</p>
         </div>
         <div className="flex min-w-[56px] flex-1 flex-col items-center sm:max-w-[140px]">
@@ -373,7 +373,7 @@ function DepartureRow({ d, riders, onSelect }: { d: Departure; riders: number; o
           <span className="text-xs text-muted">{d.stops} stop{d.stops > 1 ? "s" : ""}</span>
         </div>
         <div>
-          <p className="text-2xl font-bold tracking-tight">{d.arriveAt}</p>
+          <p className="text-h3 font-bold">{d.arriveAt}</p>
           <p className="text-xs text-muted">Arrive</p>
         </div>
       </div>
@@ -388,7 +388,7 @@ function DepartureRow({ d, riders, onSelect }: { d: Departure; riders: number; o
         </span>
       </div>
       <div className="text-right">
-        <p className="text-xl font-bold">{cedis(d.fare)}</p>
+        <p className="text-h4 font-bold">{cedis(d.fare)}</p>
         {riders > 1 && <p className="text-xs text-muted">{cedis(d.fare * riders)} total</p>}
       </div>
       <button type="button" onClick={onSelect} disabled={disabled} className={`${buttonClass("primary", "md")} order-4 col-span-2 sm:order-none sm:col-span-1`} aria-label={`Select the ${d.departAt} bus, MMT ${d.routeId}, ${cedis(d.fare)} per rider`}>
@@ -428,7 +428,7 @@ function Layout({
       </div>
       <aside className="h-fit rounded-[24px] bg-surface p-6 lg:sticky lg:top-28" aria-label="Trip summary">
         <p className="text-sm font-semibold text-muted">Your trip</p>
-        <p className="mt-2 text-xl font-bold">
+        <p className="mt-2 text-h4 font-bold">
           {query.from} → {query.to}
         </p>
         <ul className="mt-5 space-y-3 text-[15px]">
@@ -449,7 +449,7 @@ function Layout({
         </ul>
         <div className="mt-6 flex items-baseline justify-between border-t border-line pt-5">
           <span className="font-semibold">Total</span>
-          <span className="text-2xl font-bold">{cedis(total)}</span>
+          <span className="text-h3 font-bold">{cedis(total)}</span>
         </div>
       </aside>
     </div>
@@ -494,7 +494,7 @@ function PassengerForm({
   const field = "mt-2 h-14 w-full rounded-2xl border bg-white px-4 text-[16px] outline-none transition focus:border-navy/50 focus:ring-4 focus:ring-navy/5";
   return (
     <form onSubmit={submit} noValidate>
-      <h1 className="text-[28px] font-bold sm:text-[34px]">Passenger details</h1>
+      <h1 className="text-h2 font-semibold">Passenger details</h1>
       <p className="mt-2 text-metro">We&apos;ll send your ticket and bus updates to this number.</p>
       <div className="mt-8 space-y-5">
         {names.map((n, i) => (
@@ -592,7 +592,7 @@ function Review({
   };
   return (
     <div>
-      <h1 className="text-[28px] font-bold sm:text-[34px]">Review and pay</h1>
+      <h1 className="text-h2 font-semibold">Review and pay</h1>
       <section className="mt-8 rounded-[20px] border border-line p-5 sm:p-6" aria-labelledby="rv-pass">
         <div className="flex items-center justify-between">
           <h2 id="rv-pass" className="font-bold">Passengers</h2>
@@ -637,7 +637,7 @@ function Review({
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[15px] text-metro">
-          {query.passengers} × {cedis(farePerRider)} = <span className="text-xl font-bold text-navy">{cedis(total)}</span>
+          {query.passengers} × {cedis(farePerRider)} = <span className="text-h4 font-bold text-navy">{cedis(total)}</span>
         </p>
         <button type="button" onClick={pay} disabled={paying} className={`${buttonClass("primary", "lg")} w-full sm:w-auto`} aria-live="polite">
           {paying ? (
@@ -669,7 +669,7 @@ function Confirmation({ booking }: { booking: Booking }) {
         >
           <Check className="size-8" strokeWidth={2.6} />
         </motion.span>
-        <h1 className="mt-5 text-[30px] font-bold sm:text-[40px]">You&apos;re booked</h1>
+        <h1 className="mt-5 text-h1 font-semibold">You&apos;re booked</h1>
         <p className="mt-2 text-metro">Show the QR code to the driver when you board. It&apos;s saved in My Trips.</p>
       </div>
 
@@ -677,7 +677,7 @@ function Confirmation({ booking }: { booking: Booking }) {
         <div className="grid gap-8 p-6 sm:p-8 md:grid-cols-[1fr_auto]">
           <div>
             <p className="text-sm font-semibold text-muted">Booking reference</p>
-            <p className="mt-1 text-2xl font-bold tracking-wide">{booking.ref}</p>
+            <p className="mt-1 text-h3 font-bold tracking-wide">{booking.ref}</p>
             <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 text-[15px]">
               <div className="col-span-2">
                 <dt className="text-sm text-muted">Pickup</dt>

@@ -82,7 +82,7 @@ export function Dialog({ open, onClose, title, hideTitle, children, size = "md" 
             transition={{ type: "spring", stiffness: 380, damping: 34 }}
           >
             <div className={`${full ? "absolute right-3 top-3 z-[1000]" : "sticky top-0 z-10 flex items-start justify-between gap-4 bg-white/95 px-6 pt-6 pb-3 backdrop-blur sm:px-8 sm:pt-7"}`}>
-              <h2 id={id} className={hideTitle || full ? "sr-only" : "text-xl font-bold sm:text-2xl"}>
+              <h2 id={id} className={hideTitle || full ? "sr-only" : "text-h3 font-bold"}>
                 {title}
               </h2>
               <button

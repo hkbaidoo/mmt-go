@@ -16,7 +16,7 @@ export function TicketDialog({ booking, onClose }: { booking: Booking | null; on
         <div>
           <div className="rounded-[20px] bg-surface p-5 text-center">
             <QrImage text={encodeTicket(ticketFromBooking(booking))} size={220} className="mx-auto" alt={`QR ticket ${booking.ref}`} />
-            <p className="mt-3 text-lg font-bold tracking-wide">{booking.ref}</p>
+            <p className="mt-3 text-h4 font-bold tracking-wide">{booking.ref}</p>
             {booking.status === "cancelled" && <p className="mt-1 text-sm font-semibold text-orange-600">Cancelled. This code will not scan.</p>}
           </div>
           <dl className="mt-5 space-y-3 text-[15px]">

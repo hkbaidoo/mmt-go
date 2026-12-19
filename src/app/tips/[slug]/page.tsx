@@ -29,11 +29,11 @@ export default async function ArticlePage({ params }: PageProps<"/tips/[slug]">)
           Travel tips
         </Link>
         <header className="mx-auto mt-8 max-w-3xl">
-          <p className="text-sm font-semibold tracking-[0.08em] text-orange uppercase">
+          <p className="text-eyebrow font-bold text-orange uppercase">
             {a.tag} · {a.readMinutes} min read
           </p>
-          <h1 className="mt-3 text-[36px] leading-[1.05] font-bold sm:text-[54px]">{a.title}</h1>
-          <p className="mt-5 text-xl leading-relaxed text-metro">{a.summary}</p>
+          <h1 className="mt-3 text-h1 font-semibold">{a.title}</h1>
+          <p className="mt-4 text-lead text-metro">{a.summary}</p>
         </header>
       </div>
       <div className="mx-auto mt-10 max-w-[1200px] px-3 sm:px-5">
@@ -41,17 +41,17 @@ export default async function ArticlePage({ params }: PageProps<"/tips/[slug]">)
         <img src={asset(a.image)} alt={a.imageAlt} className="aspect-[16/9] w-full rounded-[28px] object-cover sm:aspect-[21/9]" />
       </div>
       <div className="container-x">
-        <div className="mx-auto mt-12 max-w-2xl space-y-8 text-[18px] leading-[1.7] text-navy/90">
+        <div className="mx-auto mt-12 max-w-2xl space-y-8 text-lead text-navy/90">
           {a.body.map((b, k) => (
             <section key={k}>
-              {b.heading && <h2 className="mb-2 text-2xl font-bold text-navy">{b.heading}</h2>}
+              {b.heading && <h2 className="mb-2 text-h3 font-bold text-navy">{b.heading}</h2>}
               <p>{b.text}</p>
             </section>
           ))}
         </div>
         <div className="mx-auto mt-16 max-w-2xl rounded-[24px] bg-surface p-6 sm:p-8">
           <p className="text-sm font-semibold text-muted">Read next</p>
-          <Link href={`/tips/${next.slug}/`} className="group mt-2 flex items-center justify-between gap-4 text-xl font-bold hover:text-orange">
+          <Link href={`/tips/${next.slug}/`} className="group mt-2 flex items-center justify-between gap-4 text-h4 font-bold hover:text-orange">
             {next.title}
             <ArrowRight className="size-5 shrink-0 transition group-hover:translate-x-1" />
           </Link>

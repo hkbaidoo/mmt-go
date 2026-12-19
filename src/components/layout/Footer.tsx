@@ -47,7 +47,7 @@ const columns: { title: string; links: { label: string; href?: string; action?: 
 /** Text that rolls up to a duplicate on hover, as in the Figma footer items. */
 function Roll({ children }: { children: string }) {
   return (
-    <span className="relative block h-[30px] overflow-hidden">
+    <span className="relative block h-[1.6em] overflow-hidden">
       <span className="block transition-transform duration-300 ease-out group-hover:-translate-y-full group-focus-visible:-translate-y-full">
         <span className="block">{children}</span>
         <span className="block text-orange" aria-hidden>
@@ -62,11 +62,12 @@ export function Footer() {
   const toast = useToast();
   const [credits, setCredits] = useState(false);
   const year = new Date().getFullYear();
-  const label = "text-[14px] leading-5 font-medium tracking-[0.02em] text-tema uppercase";
-  const value = "text-[20px] leading-[30px] tracking-[-0.02em] text-white sm:text-[22px] xl:text-[24px]";
+  const label = "text-eyebrow font-semibold text-tema uppercase";
+  const value = "text-lead text-white";
+  const link = "text-body text-white/85";
   return (
     <footer id="contact" className="bg-[#07151d] text-white">
-      <div className="mx-auto max-w-[1440px] px-5 pt-20 pb-[64px] sm:px-10 sm:pt-[clamp(96px,15vw,216px)]">
+      <div className="mx-auto max-w-[1440px] px-5 pt-16 pb-10 sm:px-10 sm:pt-24">
         {/* Contact row */}
         <div className="grid gap-8 border-b border-white/12 pb-8 sm:grid-cols-2 sm:py-8 lg:grid-cols-4">
           <div className="space-y-2">
@@ -100,13 +101,13 @@ export function Footer() {
         </div>
 
         {/* Brand + links */}
-        <div className="flex flex-col gap-12 pt-12 lg:flex-row lg:justify-between lg:pt-[36px]">
+        <div className="flex flex-col gap-12 pt-12 lg:flex-row lg:justify-between lg:pt-12">
           <div className="max-w-[340px] lg:pr-8">
-            <Logo variant="white" className="h-[39px]" />
-            <p className="mt-6 text-[16px] leading-6">City buses you can book, ticket and track across Greater Accra.</p>
+            <Logo variant="white" className="h-8" />
+            <p className="mt-5 text-small text-white/75">City buses you can book, ticket and track across Greater Accra.</p>
             <Link
               href="/#book"
-              className="group relative mt-10 inline-flex h-11 items-center overflow-hidden rounded-[4px] bg-white px-5 text-[14px] font-medium tracking-[0.02em] text-[#1d2228] uppercase"
+              className="group relative mt-7 inline-flex h-11 items-center overflow-hidden rounded-[4px] bg-white px-5 text-caption font-semibold tracking-[0.06em] text-[#1d2228] uppercase"
             >
               <span className="transition-transform duration-300 group-hover:-translate-y-[150%]">Book a ride</span>
               <span className="absolute inset-0 grid translate-y-full place-items-center bg-orange text-white transition-transform duration-300 group-hover:translate-y-0" aria-hidden>
@@ -114,13 +115,13 @@ export function Footer() {
               </span>
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:w-[800px] lg:max-w-[60%] lg:gap-6">
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:w-[640px] lg:max-w-[55%] lg:gap-6">
             {columns.map((col) => (
               <div key={col.title}>
                 <h2 className={label}>{col.title}</h2>
-                <ul className="mt-8 space-y-6">
+                <ul className="mt-5 space-y-3">
                   {col.links.map((l) => (
-                    <li key={l.label} className={value}>
+                    <li key={l.label} className={link}>
                       {l.href ? (
                         <Link href={l.href} className="group block w-fit">
                           <Roll>{l.label}</Roll>
@@ -139,8 +140,8 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-16 flex flex-col gap-4 border-t border-white/12 pt-6 pb-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-col gap-2 text-[15px] leading-6 sm:flex-row sm:items-center sm:gap-4 sm:text-[16px]">
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/12 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 text-small sm:flex-row sm:items-center sm:gap-4">
             <p>© {year} MMT Go. All rights reserved.</p>
             <span className="hidden h-4 w-px bg-white/16 sm:block" aria-hidden />
             <p className="text-white/70">Prototype: simulated payments and tracking.</p>

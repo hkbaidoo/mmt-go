@@ -160,26 +160,38 @@ export const articles: Article[] = [
   },
 ];
 
-/** Help centre questions from Figma (9:317). */
+/** Help centre questions. Layout from Figma (9:317); questions rewritten around real commuter tasks. */
 export const faqs = [
   {
-    q: "Can I travel with this ticket?",
-    a: "This is a demo. The routes, times and prices are examples. No payment is taken and no seat is reserved.",
+    q: "How do I book a ride?",
+    a: "Choose your area, then your pickup and drop-off stops. Only stops on the same line are shown, so every trip is a direct ride. Pick a date and the number of riders, tap Find Bus, choose a departure and pay. Your QR ticket appears straight away.",
+  },
+  {
+    q: "Which payment methods can I use?",
+    a: "MTN Mobile Money, Telecel Cash, AT Money or a bank card. You approve mobile money payments on your phone, and fares are always shown in Ghana cedis before you pay.",
+  },
+  {
+    q: "Do I need data or a printed ticket to board?",
+    a: "No. Your QR ticket is saved in My Trips and works offline. Download it as an image for extra peace of mind, turn your screen brightness up and show it to the driver when you board.",
   },
   {
     q: "Where can I find my booking?",
-    a: "Open My Trips in the same browser on the same device. Clearing browser data removes saved bookings.",
+    a: "Open My Trips from the top of any page. Bookings are kept on the device and browser you booked with, so clearing your browser data removes them.",
   },
   {
-    q: "What does the QR code contain?",
-    a: "It holds the reference, itinerary, departure time and passenger count. Your name stays in this browser. A downloaded code is a snapshot and cannot verify whether a booking is still active.",
+    q: "How do I change or cancel a trip?",
+    a: "Open My Trips, choose the booking and tap Cancel, then book the new departure you want. A cancelled ticket stops scanning straight away.",
   },
   {
-    q: "What if my camera won\u2019t open?",
-    a: "In My Trips, choose Upload QR image and select a saved MMT Go QR code or a clear screenshot. Images are processed on your device.",
+    q: "How accurate is live tracking?",
+    a: "The map shows where your bus is along its line and counts down the minutes to your stop. Traffic can change the time, so leave when your bus is two or three minutes away.",
   },
   {
-    q: "How do I change my departure?",
-    a: "Open My Trips, cancel the original demo reservation and search for a new time.",
+    q: "What if my camera won\u2019t open when I scan a ticket?",
+    a: "Allow camera access in your browser settings, or choose Upload QR image in My Trips and pick a saved ticket or a clear screenshot. Images are checked on your device and never uploaded.",
+  },
+  {
+    q: "Is this a real service?",
+    a: "Not yet. MMT Go is a prototype: routes, times and fares are examples, payments are simulated and no seat is reserved. Nothing you enter leaves your browser.",
   },
 ];

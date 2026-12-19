@@ -157,7 +157,7 @@ export function BookingWidget({ initial, compact, onSearch }: Props) {
               <Icon name="icon-calendar" />
               <span>
                 <span className="block text-[13px] leading-4 tracking-[-0.006em] text-metro">Departure</span>
-                <span className="mt-1.5 block text-[16.5px] leading-5 font-bold tracking-[-0.023em] text-navy">{formatDate(date)}</span>
+                <span className="mt-1.5 block text-body leading-5 font-bold text-navy">{formatDate(date)}</span>
               </span>
             </label>
             <input
