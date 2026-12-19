@@ -29,7 +29,7 @@ export const navGroups: NavGroup[] = [
     label: "Book your trip",
     match: (p) => p === "/" || p.startsWith("/book") || p.startsWith("/routes") || p.startsWith("/track"),
     items: [
-      { href: "/#book", label: "Book a ride", hint: "Search buses across Greater Accra" },
+      { href: "/#book", label: "Book a ride", hint: "Search buses across Ghana" },
       { href: "/routes/", label: "All routes", hint: "Every line, stop and fare" },
       { href: "/#track", label: "Track your bus", hint: "Live bus position and arrival time" },
       { href: "/trips/", label: "My Trips", hint: "Your tickets on this device" },

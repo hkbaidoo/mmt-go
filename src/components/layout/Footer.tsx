@@ -26,7 +26,6 @@ const columns: { title: string; links: { label: string; href?: string; action?: 
   {
     title: "Services",
     links: [
-      { label: "Book a ride", href: "/#book" },
       { label: "All routes", href: "/routes/" },
       { label: "Track your bus", href: "/track/" },
       { label: "Digital tickets", href: "/scan/" },
@@ -93,7 +92,7 @@ export function Footer() {
           <div className="space-y-2">
             <p className={label}>Head office</p>
             <p className={value}>
-              Accra, Greater Accra
+              Accra
               <br />
               Ghana
             </p>
@@ -104,16 +103,7 @@ export function Footer() {
         <div className="flex flex-col gap-12 pt-12 lg:flex-row lg:justify-between lg:pt-12">
           <div className="max-w-[340px] lg:pr-8">
             <Logo variant="white" className="h-8" />
-            <p className="mt-5 text-small text-white/75">City buses you can book, ticket and track across Greater Accra.</p>
-            <Link
-              href="/#book"
-              className="group relative mt-7 inline-flex h-11 items-center overflow-hidden rounded-[4px] bg-white px-5 text-caption font-semibold tracking-[0.06em] text-[#1d2228] uppercase"
-            >
-              <span className="transition-transform duration-300 group-hover:-translate-y-[150%]">Book a ride</span>
-              <span className="absolute inset-0 grid translate-y-full place-items-center bg-orange text-white transition-transform duration-300 group-hover:translate-y-0" aria-hidden>
-                Book a ride
-              </span>
-            </Link>
+            <p className="mt-5 text-small text-white/75">Buses you can book, ticket and track across Ghana.</p>
           </div>
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:w-[640px] lg:max-w-[55%] lg:gap-6">
             {columns.map((col) => (

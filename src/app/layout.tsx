@@ -10,7 +10,7 @@ import "./globals.css";
 const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "MMT Go · Book and track city buses in Greater Accra", template: "%s · MMT Go" },
+  title: { default: "MMT Go · Book and track buses across Ghana", template: "%s · MMT Go" },
   description:
     "Find your stop, book your ride and track your bus across Tema, Accra, Madina, Adenta, Legon and Kasoa with MMT Go.",
   icons: { icon: asset("/brand/icon.png") },

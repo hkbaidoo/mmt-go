@@ -9,7 +9,7 @@ export default function TipsIndex() {
   return (
     <div className="container-x py-10 sm:py-16">
       <h1 className="text-h1 font-semibold">Travel tips</h1>
-      <p className="mt-2 max-w-xl text-metro">Guides, deals and local know-how for riding MMT Go around Greater Accra.</p>
+      <p className="mt-2 max-w-xl text-metro">Guides, deals and local know-how for riding MMT Go across Ghana.</p>
       <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {articles.map((a) => (
           <li key={a.slug}>

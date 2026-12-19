@@ -1,6 +1,6 @@
 # MMT Go
 
-A bus booking and live tracking web app for everyday commuters in Greater Accra: Tema, Accra, Madina, Adenta, Legon and Kasoa.
+A bus booking and live tracking web app for everyday commuters across Ghana, starting with Tema, Accra, Madina, Adenta, Legon and Kasoa.
 
 Riders can choose a service area, pick two stops on the same line, compare departures and fares in Ghana cedis, book, get a QR ticket, track their bus and manage trips. **This is a prototype.** Payments and GPS tracking are simulated, and bookings are stored in the browser.
 
