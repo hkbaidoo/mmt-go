@@ -24,9 +24,9 @@ export default async function ArticlePage({ params }: PageProps<"/tips/[slug]">)
   return (
     <article className="pb-20">
       <div className="container-x pt-8 sm:pt-12">
-        <Link href="/#stories" className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-navy">
+        <Link href="/tips/" className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-navy">
           <ArrowLeft className="size-4" />
-          Travel tips &amp; updates
+          Travel tips
         </Link>
         <header className="mx-auto mt-8 max-w-3xl">
           <p className="text-sm font-semibold tracking-[0.08em] text-orange uppercase">

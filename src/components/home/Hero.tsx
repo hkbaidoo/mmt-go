@@ -26,9 +26,9 @@ export function Hero() {
     <section ref={ref} aria-labelledby="hero-title" className="px-3 sm:px-5 min-[1440px]:px-[19.5px]">
       <div className="relative mx-auto h-[600px] max-w-[1680px] overflow-hidden rounded-[24px] bg-navy-950 sm:h-[clamp(520px,42vw,680px)]">
         <motion.div className="absolute inset-0 origin-[60%_50%]" style={{ y, scale }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <div className="hero-drift absolute inset-0">
             {/* Below xl: cover. From xl: Figma geometry (2077px wide box, 303px left crop at 1401px). */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={asset("/hero/passenger-view.jpg")}
               alt="Two passengers smile as their MMT Go bus passes Tema Community 1 Market"

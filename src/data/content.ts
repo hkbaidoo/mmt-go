@@ -71,6 +71,8 @@ export const photoCredits = [
 
 export interface Article {
   slug: string;
+  /** Short call to action on the homepage card. */
+  cta?: string;
   tag: string;
   title: string;
   summary: string;
@@ -97,18 +99,34 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: "getting-around-tema-community-1",
+    slug: "two-day-weekend-deal",
+    tag: "Weekend deal",
+    cta: "See the deal",
+    title: "Two-day weekend deal",
+    summary: "Ride as often as you like on Saturday and Sunday for one price. Made for beach days, family visits and market runs.",
+    image: "/stories/cape-coast.jpg",
+    imageAlt: "Fishing canoes pulled up on a palm-lined Ghanaian beach",
+    readMinutes: 2,
+    body: [
+      { text: "Weekends are for family, the beach and the big markets, not for counting fares. The two-day deal covers unlimited rides in one service area from the first bus on Saturday to the last bus on Sunday." },
+      { heading: "How it works", text: "Choose your area and buy the deal in the app. You get one QR code for both days. Show it at the door every time you board. There's no need to book each ride." },
+      { heading: "Where it takes you", text: "In Tema, go from Community 1 Market to Sakumono beach and back. In Accra, ride from Circle to Accra Central for the weekend crowds. In Kasoa, head to Akweley and Nyanyano for Sunday visits." },
+      { heading: "Coming soon", text: "The two-day deal launches with the weekly pass. Prices will be announced before launch. Tap Notify me in the weekly pass section to hear first." },
+    ],
+  },
+  {
+    slug: "market-day-in-community-1",
     tag: "Local guide",
-    title: "Getting around Tema Community 1",
-    summary: "The market, the roundabout and the fastest links to the Harbour, Kpone and Sakumono.",
+    title: "Market day in Community 1",
+    summary: "When to ride, where to stand and which line gets you home with your shopping.",
     image: "/hero/community-1-market.jpg",
-    imageAlt: "Shoppers outside Tema Community 1 Market",
+    imageAlt: "Shoppers and umbrellas outside Tema Community 1 Market",
     readMinutes: 4,
     body: [
-      { text: "Community 1 is where three Tema lines meet. The market draws a crowd from early morning, so it pays to know which stop you need." },
-      { heading: "Three lines, one roundabout", text: "T1 loops through Communities 12, 8 and 7. T2 runs straight along the coast road from Tema Harbour to Kpone and Michel Camp. T3 links Community 2 with Sakumono." },
-      { heading: "Market days", text: "Saturdays are the busiest. Buses before 7:30 am and after 10 am are the quietest, and fares stay the same all day." },
-      { heading: "Changing buses", text: "Get off at Community 1 and stay on the same side of the roundabout: T1, T2 and T3 all share the stop." },
+      { text: "Tema Community 1 Market is busiest on Saturdays. Three MMT Go lines meet at the Community 1 roundabout, so getting there is easy. Getting home with full bags takes a little planning." },
+      { heading: "Go early, or after ten", text: "Buses before 7:30 am and after 10 am are the quietest, and fares stay the same all day. Track your bus on the map so you only step out when it's two minutes away." },
+      { heading: "Three lines, one stop", text: "T1 loops through Communities 12, 8 and 7. T2 runs along the coast road between Tema Harbour, Kpone and Michel Camp. T3 links Community 2 with Sakumono. All three share the Community 1 stop." },
+      { heading: "Travelling with shopping", text: "Book a seat for each rider, and keep bags on your lap or under the seat so the aisle stays clear. For big loads, ride the T2. It has the most frequent buses back to Tema Harbour." },
     ],
   },
   {
